@@ -83,7 +83,7 @@ pub(crate) async fn budget_view(s: &AppState, user_id: Uuid, month: &str) -> Api
             })
         })
         .collect();
-    views.sort_by(|a, b| b.amount_cents.cmp(&a.amount_cents));
+    views.sort_by_key(|a| std::cmp::Reverse(a.amount_cents));
     let spending_cap = views
         .iter()
         .filter(|l| l.role != "debt_payment")

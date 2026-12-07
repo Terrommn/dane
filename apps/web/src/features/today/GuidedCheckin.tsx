@@ -1,25 +1,22 @@
-// Check-in guiado: una pregunta por pantalla, con una línea que explica para qué sirve cada dato.
-// Por qué existe además del formulario completo: el usuario no entendía qué debía llenar en la pantalla larga; en el
-// teléfono (desde el mensaje del bot de la mañana o de la noche) se responde en 2 minutos sin pensar.
-// Usa EXACTAMENTE el mismo estado y guardado que el formulario completo (borrador local, cola offline, conflictos), así
-// que cambiar entre ambos nunca pierde datos.
+// La mañana usa una lista configurable; la noche conserva preguntas por pasos.
+// Ambas comparten el borrador, la cola offline y la resolución de conflictos de Hoy.
 import { useState } from "react";
 import { Link } from "react-router";
 import { Button } from "../../components/ui/Button";
-import { TextArea, TextField } from "../../components/ui/Field";
+import { TextArea } from "../../components/ui/Field";
 import type { Schemas } from "../../lib/api";
 import { formatMoney } from "../../lib/format";
 import { HabitStatusControl } from "../habits/HabitStatusControl";
 import { asToday } from "../habits/habitsApi";
+import { MorningChecklist } from "../routines/MorningChecklist";
 import type { CheckinForm, HabitMark } from "./checkin";
 import { ListEditor } from "./ListEditor";
-import { parsePesosToCents } from "./numbers";
 
 export type GuidedPart = "manana" | "noche";
 
 type DayView = Schemas["DayView"];
 
-interface Props {
+export interface GuidedCheckinProps {
   part: GuidedPart;
   date: string;
   view: DayView;
@@ -27,7 +24,7 @@ interface Props {
   update: (p: Partial<CheckinForm>) => void;
   setHabit: (id: string, m: HabitMark) => void;
   /** Guarda (con extras como morning_done) y resuelve cuando terminó el intento. */
-  save: (extra?: Partial<CheckinForm>) => Promise<void>;
+  save: (extra?: Partial<CheckinForm>) => Promise<boolean>;
   saving: boolean;
   finance: boolean;
   error: string | null;
@@ -43,16 +40,16 @@ interface Step {
   body: React.ReactNode;
 }
 
-export function GuidedCheckin(p: Props) {
+export function GuidedCheckin(p: GuidedCheckinProps) {
   const [i, setI] = useState(0);
-  const steps = p.part === "manana" ? morningSteps(p) : eveningSteps(p);
+  const steps = eveningSteps(p);
   const step = steps[Math.min(i, steps.length - 1)];
   const last = i >= steps.length - 1;
+  if (p.part === "manana") return <MorningChecklist {...p} />;
   if (!step) return null;
 
   const finish = async () => {
-    await p.save(p.part === "manana" ? { morning_done: true } : { evening_done: true });
-    p.onDone();
+    if (await p.save(p.part === "manana" ? { morning_done: true } : { evening_done: true })) p.onDone();
   };
 
   return (
@@ -65,9 +62,7 @@ export function GuidedCheckin(p: Props) {
         >
           Formulario completo
         </Link>
-        <span className="font-medium">
-          {p.part === "manana" ? "Check-in de la mañana" : "Cierre del día"}
-        </span>
+        <span className="font-medium">Cierre del día</span>
         <span className="tabular-nums text-muted">
           {i + 1}/{steps.length}
         </span>
@@ -108,7 +103,7 @@ export function GuidedCheckin(p: Props) {
         </Button>
         {last ? (
           <Button className="flex-[2]" loading={p.saving} onClick={() => void finish()}>
-            {p.part === "manana" ? "Guardar y empezar el día" : "Cerrar el día"}
+            Cerrar el día
           </Button>
         ) : (
           <Button className="flex-[2]" onClick={() => setI((n) => n + 1)}>
@@ -120,103 +115,7 @@ export function GuidedCheckin(p: Props) {
   );
 }
 
-function morningSteps(p: Props): Step[] {
-  // Sin pregunta de energía (07/12/2026): al usuario no le aportaba nada y alargaba el check-in. El campo sigue en la
-  // base de datos para no perder el historial; solo dejó de preguntarse.
-  const { form, update, view } = p;
-  const cents = parsePesosToCents(form.planned_spend_amount);
-  const openTasks = view.tasks_by_area.flatMap((a) => a.tasks).filter((t) => t.status !== "done");
-  const habits = [
-    ...view.habits.fixed,
-    ...view.habits.month,
-    ...view.habits.week,
-    ...view.habits.other,
-  ].filter((h) => asToday(h.progress).required_today);
-  const steps: Step[] = [
-    {
-      key: "peso",
-      tag: "Tu cuerpo",
-      question: "¿Cuánto pesas hoy?",
-      why: "Opcional. Si no te pesaste, déjalo vacío y sigue: vacío no cuenta como cero.",
-      body: (
-        <TextField
-          label="Peso en kg"
-          inputMode="decimal"
-          placeholder="Ej. 78.4"
-          value={form.weight_kg}
-          onChange={(e) => update({ weight_kg: e.target.value })}
-        />
-      ),
-    },
-  ];
-  if (p.finance)
-    steps.push({
-      key: "gasto",
-      tag: "Tu dinero",
-      question: "¿Planeas gastar algo hoy?",
-      why: "Anotarlo antes ayuda a no gastar de más. Dane te sugiere con qué tarjeta pagar según tus cortes.",
-      body: (
-        <div className="space-y-3">
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-surface px-4 text-sm">
-            <input
-              type="checkbox"
-              className="size-5 accent-[var(--c-accent)]"
-              checked={form.planned_spend_none}
-              onChange={(e) => update({ planned_spend_none: e.target.checked })}
-            />
-            No planeo gastar nada hoy
-          </label>
-          {!form.planned_spend_none && (
-            <>
-              <TextField
-                label="¿En qué?"
-                placeholder="Ej. comida con Ana"
-                value={form.planned_spend_text}
-                onChange={(e) => update({ planned_spend_text: e.target.value })}
-              />
-              <TextField
-                label="¿Cuánto? (opcional)"
-                inputMode="decimal"
-                placeholder="Ej. 350"
-                value={form.planned_spend_amount}
-                onChange={(e) => update({ planned_spend_amount: e.target.value })}
-                error={cents.ok ? undefined : cents.error}
-              />
-            </>
-          )}
-        </div>
-      ),
-    });
-  steps.push({
-    key: "dia",
-    tag: "Tu día",
-    question: "Esto es lo que te espera hoy",
-    why: "Revísalo y guarda: así queda marcada la mañana y el bot no te lo vuelve a recordar.",
-    body: (
-      <div className="space-y-3 text-sm">
-        <Summary
-          title="Agenda"
-          empty="Sin eventos hoy."
-          items={view.agenda.map((e) => `${e.all_day ? "Todo el día" : p.timeIn(e.starts_at)} · ${e.title}`)}
-        />
-        <Summary
-          title="Hábitos que tocan hoy"
-          empty="Ninguno exigible hoy."
-          items={habits.map((h) => h.habit.name)}
-        />
-        <Summary
-          title="Tareas pendientes"
-          empty="Sin tareas para hoy."
-          items={openTasks.slice(0, 6).map((t) => t.title)}
-          more={openTasks.length > 6 ? openTasks.length - 6 : 0}
-        />
-      </div>
-    ),
-  });
-  return steps;
-}
-
-function eveningSteps(p: Props): Step[] {
+function eveningSteps(p: GuidedCheckinProps): Step[] {
   const { form, update, view } = p;
   const habits = [
     ...view.habits.fixed,
@@ -304,34 +203,4 @@ function eveningSteps(p: Props): Step[] {
       ),
     },
   ];
-}
-
-function Summary({
-  title,
-  items,
-  empty,
-  more = 0,
-}: {
-  title: string;
-  items: string[];
-  empty: string;
-  more?: number;
-}) {
-  return (
-    <div className="rounded-2xl border border-line bg-surface p-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{title}</p>
-      {items.length === 0 ? (
-        <p className="mt-1.5 text-muted">{empty}</p>
-      ) : (
-        <ul className="mt-1.5 space-y-1">
-          {items.map((t) => (
-            <li key={t} className="break-words">
-              {t}
-            </li>
-          ))}
-          {more > 0 && <li className="text-muted">y {more} más</li>}
-        </ul>
-      )}
-    </div>
-  );
 }

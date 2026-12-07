@@ -22,6 +22,7 @@ pub mod jobs;
 pub mod notes;
 pub mod people;
 pub mod readings;
+pub mod routines;
 pub mod school;
 pub mod tasks;
 pub mod telegram;

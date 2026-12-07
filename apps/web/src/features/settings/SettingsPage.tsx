@@ -43,6 +43,9 @@ export function SettingsPage() {
               </p>
             </Card>
             <TelegramStatusCard />
+            <Card title="Rutina personal">
+              <Link to="/rutina">Configurar mi mañana: hábitos, cantidades y hora de despertar</Link>
+            </Card>
             <Card title="Integraciones y datos">
               <ul className="space-y-1 text-sm">
                 <li>

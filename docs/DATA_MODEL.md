@@ -82,3 +82,6 @@ suma de los rubros (lo mantiene el server). Asignación de rubro: `transactions.
   mapa de estados), `cursor` (syncToken/paginación), última sincronización y error.
 * `import_records`: `PK(user_id, source_key, entity_type)` → reimportar actualiza en vez de duplicar; si la entidad cambió
   en la app después de importarse y el archivo cambió, se reporta conflicto.
+
+### Rutinas de mañana (0101)
+`morning_routines`: una fila por `user_id`, `name` y `version`. `morning_routine_items`: `user_id`, `habit_id`, `position`, `input_mode` (`checkbox`, `value`, `counter`) e `increment` decimal positivo solo para counter. FK compuesta al hábito del mismo dueño; posición y hábito únicos dentro de la cuenta. Cabecera y elementos se reemplazan en una transacción con versión esperada. Las lecturas usan una instantánea consistente. `habit_entries.quantity` amplía su escala a `numeric(14,3)` para conservar incrementos de milésimas sin redondear. No se crea configuración personal desde migraciones.

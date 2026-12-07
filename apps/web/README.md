@@ -46,7 +46,7 @@ src/
   controles y elementos con `data-card`). Solo escritorio (`md:`), `prefers-reduced-motion` lo deja estático.
   Rendimiento: nada de `backdrop-filter` encima de esta capa (trababa los cuadros), `contain:strict` y
   `will-change:transform`.
-* **Check-in guiado** (`features/today/GuidedCheckin.tsx`, `/hoy?guiado=manana|noche`): pasos con Atrás/Siguiente;
+* **Check-in guiado** (`features/today/GuidedCheckin.tsx`, `/hoy?guiado=manana|noche`): lista configurable en la mañana; pasos con Atrás/Siguiente en la noche;
   reutiliza `useDraft`, la cola offline y el diálogo de conflicto del formulario completo. Al terminar marca
   `morning_done` / `evening_done` y vuelve a Inicio.
 * **Tema Ámbar**: variables en `src/index.css` bajo `:root:not([data-telegram])`; dentro de Telegram se usa el tema
@@ -83,3 +83,6 @@ await submit("PUT", `/checkins/${date}`, body, version);  // cola + sincronizaci
 <SaveStatus status={status} />
 const q = useSyncQueue();  // items, pending, conflicts, errors, flush, resolve(id, r), drop(id), online
 ```
+
+### Rutina configurable
+`/rutina` permite elegir plantilla, seleccionar y ordenar hábitos, configurar casilla/dato obligatorio/contador y cambiar la hora del mensaje matinal. Está enlazada desde Hoy y Hábitos. `/hoy?guiado=manana` usa una sola lista móvil (`features/routines/MorningChecklist.tsx`) y el mismo borrador, cola y conflictos de Hoy. La noche conserva el flujo guiado. Los incrementos decimales se suman como milésimas enteras. Un guardado fallido mantiene al usuario en la pantalla.

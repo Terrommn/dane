@@ -84,6 +84,9 @@ const GoalDetailPage = lazy(() =>
 const PlanningPage = lazy(() =>
   import("../features/goals/PlanningPage").then((m) => ({ default: m.PlanningPage })),
 );
+const RoutinePage = lazy(() =>
+  import("../features/routines/RoutinePage").then((m) => ({ default: m.RoutinePage })),
+);
 const HabitsPage = lazy(() =>
   import("../features/habits/HabitsPage").then((m) => ({ default: m.HabitsPage })),
 );
@@ -189,6 +192,7 @@ export function App() {
                 <Route path="/objetivos" element={<GoalsPage />} />
                 <Route path="/objetivos/planificar" element={<PlanningPage />} />
                 <Route path="/objetivos/:id" element={<GoalDetailPage />} />
+                <Route path="/rutina" element={<RoutinePage />} />
                 <Route path="/habitos" element={<HabitsPage />} />
                 <Route path="/habitos/:id" element={<HabitDetailPage />} />
                 <Route path="/dashboard" element={<DashboardPage />} />

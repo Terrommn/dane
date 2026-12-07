@@ -243,7 +243,7 @@ async fn dashboard(
             remaining_cents: None,
         });
     }
-    by_category.sort_by(|a, b| b.spent_cents.cmp(&a.spent_cents));
+    by_category.sort_by_key(|a| std::cmp::Reverse(a.spent_cents));
 
     // Serie diaria acumulada vs ritmo.
     let pace = budget_pace(budget.spending_cap_cents, dim);
@@ -309,7 +309,7 @@ async fn dashboard(
     }
 
     let mut top: Vec<ReportRow> = spend.iter().map(|r| (*r).clone()).collect();
-    top.sort_by(|a, b| b.amount_cents.cmp(&a.amount_cents));
+    top.sort_by_key(|a| std::cmp::Reverse(a.amount_cents));
     top.truncate(5);
 
     let projects: HashMap<Uuid, String> = persistence::repos::areas::list_projects(&s.pool, uid, None, true)
@@ -329,7 +329,7 @@ async fn dashboard(
             spent_cents: v,
         })
         .collect();
-    by_project.sort_by(|a, b| b.spent_cents.cmp(&a.spent_cents));
+    by_project.sort_by_key(|a| std::cmp::Reverse(a.spent_cents));
 
     let mut accounts = AccountsSummary {
         cash_estimated_cents: 0,

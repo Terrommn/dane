@@ -72,6 +72,7 @@ export function HabitsPage() {
             <Button variant="secondary" onClick={() => setShowArchived((v) => !v)}>
               {showArchived ? "Ocultar archivados" : "Ver archivados"}
             </Button>
+            <Link to="/rutina">Configurar mi mañana</Link>
             <Button onClick={() => setCreating(true)}>Nuevo hábito</Button>
           </>
         }

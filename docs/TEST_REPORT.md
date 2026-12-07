@@ -1,5 +1,18 @@
 # Reporte de pruebas
 
+## Rutina configurable — 07/12/2026
+Verificación local de la primera entrega, con `pnpm verify` y bases de pruebas; no valida producción ni sustituye tres mañanas de uso real.
+
+- Rust: **225 pruebas aprobadas**, sin omitidas; incluye 3 casos de rutina (aislamiento de cuentas, copia de plantillas, reintentos, conflictos, cantidades obligatorias, conservación de milésimas y vínculos automáticos).
+- Web: **144 pruebas aprobadas**, 1 omitida (contrato en vivo); se verifican controles, suma exacta y permanencia en pantalla ante guardado fallido.
+- Formato, Clippy, contrato OpenAPI, Biome, TypeScript y build: aprobados.
+- E2E completo: **16 pruebas aprobadas** en móvil y escritorio; backup/restore aprobado. Resultado final de `pnpm verify`: **VERIFY: OK**, todos los pasos con código 0.
+- El contrato se compara con los archivos al iniciar la generación, permitiendo verificar cambios todavía sin commit. Se corrigieron cuatro ordenamientos equivalentes para Clippy y la expansión vacía de argumentos de restore en Bash 3.2; los archivos temporales de la prueba de respaldos viven en `.data/backup-tests`.
+- Capturas E2E de la mañana: se generan en `apps/web/test-results/screens/*_rutina_manana.png` (no versionadas).
+- Sin dependencias nuevas. Pendiente: validación de horarios reales de Telegram y prueba de uso durante tres días; el valor del hábito aún no alimenta automáticamente métricas de peso.
+
+## Verificación histórica de la base
+
 Fecha: 2026-11-12 · Máquina: macOS 13 (arm64), Rust 1.94.1, Node 24.14, pnpm 12.18, PostgreSQL 17 nativo,
 Google Chrome 157 (Playwright 1.65 no trae Chromium para macOS 13; se usa `channel: "chrome"`).
 Comando: `pnpm verify` → tabla de pasos con código de salida (logs en `.data/verify/`).

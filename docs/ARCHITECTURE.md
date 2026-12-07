@@ -118,3 +118,6 @@ Una tarea está **completa** solo si: (1) está implementada de punta a punta (m
 cuando aplica); (2) tiene pruebas significativas que pasan en `pnpm verify`; (3) la evidencia (archivo de prueba, comando
 o captura) está en `TASKS.md`; (4) no hay "próximamente", mocks en producción ni datos inventados. Lo que requiere cuentas o
 dispositivos reales queda `blocked_external` con el paso exacto en `USER_SETUP.md`.
+
+### Rutina personal de la mañana
+`GET/PUT /api/v1/morning-routine` administra una lista ordenada por usuario, con versión optimista (0 = todavía sin configurar). `POST /morning-routine/templates/{key}` acepta `blank`, `minimal` o `quantities` y crea hábitos propios y rutina en una transacción; solo se aplica a cuentas sin rutina. Reintentos no duplican hábitos. La vista `/checkins/{date}/view` incluye la configuración para que el snapshot offline conserve la misma mañana. Se reutilizan entradas y frecuencias de hábitos; no hay un registro paralelo. Los controles value/counter exigen cantidad en ambos endpoints de entrada y excluyen las marcas automáticas sin cantidad.

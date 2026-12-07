@@ -12,8 +12,8 @@ y la misma web funciona en el navegador y como PWA instalable.
   el check-in guiado, tarjetas de objetivo del mes, hábitos de hoy, racha y peso, e interruptores para marcar los
   hábitos del día. En escritorio, fondo animado de planos dibujado en código (SVG, sin video); en el teléfono, vista
   mínima con barra inferior **Hoy · ＋ · Menú**.
-* **Check-in guiado** (`/hoy?guiado=manana|noche`): paso a paso. Mañana: peso, gasto y resumen del día.
-  Noche: hábitos, bitácora, reflexión y cierre. Usa el mismo borrador, cola offline y control de conflictos que el
+* **Check-in** (`/hoy?guiado=manana|noche`): mañana en una lista de hábitos configurable por cuenta, con gasto opcional y agenda.
+  Noche por pasos: hábitos, bitácora, reflexión y cierre. Usa el mismo borrador, cola offline y control de conflictos que el
   formulario completo de `/hoy`.
 * **Navegación**: en escritorio, barra lateral con Inicio y secciones colapsables (Objetivos, Organizar, Finanzas,
   Vida, Conocimiento, Sistema) que se puede reducir a un riel de iconos; arriba, búsqueda, captura rápida, avisos y
@@ -68,3 +68,6 @@ Railway: servicios `server` (API + web), `bot` (polling) y `Postgres`, conectado
 * [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md), [`docs/DECISIONS.md`](docs/DECISIONS.md).
 * [`docs/TASKS.md`](docs/TASKS.md) — tareas con evidencia · [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) — resultados.
 * [`docs/USER_SETUP.md`](docs/USER_SETUP.md) — lo que necesitas configurar tú · [`docs/DEPLOY.md`](docs/DEPLOY.md) — despliegue.
+
+### Rutina personal de la mañana
+En **Hoy → Configurar rutina** (`/rutina`) cada cuenta elige una plantilla inicial (en blanco, mínima o con cantidades), ordena sus hábitos y decide cómo registrarlos: casilla, dato obligatorio o suma rápida. **Mi mañana** muestra una sola lista con la agenda; el botón del bot abre la misma pantalla. La hora de despertar programa el mensaje en la zona de la cuenta. Las plantillas se copian una sola vez y luego se editan independientemente.

@@ -72,7 +72,7 @@ Comprobación: en el navegador, `https://DOMAIN/login` → **Iniciar sesión con
 ## 4b. Asistente diario en Telegram
 En la app: **Ajustes → Recordatorios en Telegram**.
 * **Mensaje de la mañana** (activado, 07:00 por defecto): tareas de hoy y vencidas, eventos con hora y un botón al
-  check-in guiado de la mañana. No se envía si ya completaste el check-in de la mañana.
+  lista personal de la mañana. No se envía si ya completaste el check-in de la mañana.
 * **Cierre del día** (21:00 por defecto): botón al check-in guiado de la noche; se omite si ya lo cerraste.
 * **Avisos de eventos**: 5, 10, 15, 30 o 60 minutos antes de cada evento con hora de la agenda.
 * `/pause` y `/resume` pausan y reanudan todos los mensajes automáticos.
@@ -137,3 +137,10 @@ Plantillas, comandos, scripts y valores de ejemplo no se importan. Puedes repeti
 | X8 | Extracción con la API real de Anthropic | ⏳ pendiente (paso 8) |
 | X9 | Construir imágenes y levantar producción | ✅ Railway construye `Dockerfile.railway` y `Dockerfile.railway.bot`; Compose + Caddy en VPS no se ha probado |
 | X10 | Importar tu vault real | ⏳ pendiente (paso 10) |
+
+## Rutina de la mañana por cuenta
+Abre **Hoy → Configurar rutina**. Elige un punto de partida o guarda tu propia lista; ninguna plantilla modifica hábitos existentes ni la cuenta de otra persona. Agrega hábitos existentes o crea nuevos, ordénalos con Subir/Bajar y guarda. Para pedir datos o sumar cantidades, el hábito necesita una unidad (editable en su detalle). El incremento usa esa misma unidad: si registras litros, `0.25` suma un cuarto de litro. Una meta por ocurrencia se configura en el detalle del hábito.
+
+En **Mi mañana**, marca las acciones realizadas; un dato configurado como obligatorio se pide después de marcar. Guardar permite dejar acciones pendientes y confirma la mañana para silenciar el aviso. Los valores obligatorios se validan también en el formulario completo y en la API. Los vínculos automáticos no marcan hábitos que requieren cantidades: registra su valor explícitamente. La cantidad del hábito no se convierte automáticamente en el peso del check-in. La configuración es actual, sin versiones históricas de sus controles; la frecuencia y las entradas mantienen el historial existente.
+
+**Me despierto a las** guarda la hora y activa el mensaje de Telegram; usa la zona de Ajustes. Para apagarlo, usa Ajustes → Recordatorios. La rutina se edita con conexión; una mañana ya cargada conserva el borrador y la cola offline existentes. Ante conflicto, recarga la configuración guardada antes de editar de nuevo. No hay cambio de modos ni exportación de plantillas personales en esta primera versión.

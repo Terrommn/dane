@@ -50,7 +50,9 @@ pub async fn mark_linked_habit(
 ) -> RepoResult<Option<Uuid>> {
     let habit: Option<Uuid> = sqlx::query_scalar(
         "SELECT l.habit_id FROM habit_links l JOIN habits h ON h.id = l.habit_id
-         WHERE l.user_id = $1 AND l.trigger = $2 AND h.archived_at IS NULL",
+         WHERE l.user_id = $1 AND l.trigger = $2 AND h.archived_at IS NULL
+         AND NOT EXISTS (SELECT 1 FROM morning_routine_items r WHERE r.user_id = l.user_id
+                         AND r.habit_id = h.id AND r.input_mode IN ('value', 'counter'))",
     )
     .bind(user_id)
     .bind(trigger.as_str())

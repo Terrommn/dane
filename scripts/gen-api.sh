@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=packages/api-client
+# Compara contra los archivos al iniciar, no contra HEAD: un contrato regenerado sin commit también está al día.
+contract_before="$(shasum "$OUT/openapi.json" "$OUT/src/schema.d.ts")"
 # utoipa fusiona en silencio schemas con el mismo nombre: se prohíben duplicados.
 python3 scripts/check-schema-names.py
 cargo run -q -p server --bin dane-server -- openapi > "$OUT/openapi.json.tmp"
@@ -17,7 +19,7 @@ if d:
 PY
 pnpm -C "$OUT" exec openapi-typescript openapi.json -o src/schema.d.ts >/dev/null
 if [ "${1:-}" = "--check" ]; then
-  if ! git diff --quiet -- "$OUT/openapi.json" "$OUT/src/schema.d.ts"; then
+  if [ "$contract_before" != "$(shasum "$OUT/openapi.json" "$OUT/src/schema.d.ts")" ]; then
     echo "✗ El contrato OpenAPI/cliente generado no coincide con el servidor. Ejecuta: pnpm gen:api" >&2
     git --no-pager diff --stat -- "$OUT"
     exit 1

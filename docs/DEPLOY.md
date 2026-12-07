@@ -138,3 +138,6 @@ credenciales OAuth guardadas no se pueden descifrar (basta con reconectar las in
 
 ### 7. Logs
 JSON estructurado (`LOG_FORMAT=json`) sin secretos ni query strings: `docker compose … logs -f server bot`.
+
+### Verificación local de respaldos
+`pnpm verify` prueba backup/restore en bases efímeras y guarda su archivo transitorio en `.data/backup-tests`, con limpieza al terminar. `scripts/restore.sh` es compatible con Bash 3.2 de macOS, incluso al restaurar a una base vacía; mantiene la negativa a reemplazar tablas existentes sin `--force`.

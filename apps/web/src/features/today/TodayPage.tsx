@@ -126,7 +126,15 @@ export function TodayPage() {
         title={date === today ? "Hoy" : "Check-in"}
         subtitle={<span className="capitalize">{formatLongDate(date)}</span>}
         actions={
-          <DatePicker value={date} max={today} onChange={(d) => setParams(d === today ? {} : { date: d })} />
+          <>
+            <Link to="/hoy?guiado=manana">Mi mañana</Link>
+            <Link to="/rutina">Configurar rutina</Link>
+            <DatePicker
+              value={date}
+              max={today}
+              onChange={(d) => setParams(d === today ? {} : { date: d })}
+            />
+          </>
         }
       />
       {fromOldMessage && (
@@ -222,22 +230,23 @@ function CheckinEditor({
     const r = buildPatch(target.form, target.base, version);
     if (!r.ok) {
       setError(r.error);
-      return;
+      return false;
     }
     if (r.empty) {
       toast.show("No hay cambios que guardar");
-      return;
+      return true;
     }
     setLocal(target);
     setSaving(true);
     try {
       const res = await draftApi.submit("PUT", `/checkins/${date}`, r.patch, version);
-      if (!res) return;
+      if (!res) return false;
       if (res.sent > 0 && res.remaining === 0) toast.show("Guardado", { tone: "ok" });
       else if (res.conflicts)
         toast.show("Hay un conflicto con otro dispositivo: revísalo", { tone: "error" });
       else if (res.errors) toast.show("No se pudo guardar: revisa los datos", { tone: "error" });
       else toast.show("Guardado en este dispositivo; se sincronizará al volver la conexión");
+      return !res.conflicts && !res.errors;
     } finally {
       setSaving(false);
     }

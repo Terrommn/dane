@@ -24,6 +24,7 @@ pub mod notes;
 pub mod people;
 pub mod readings;
 pub mod reminders;
+pub mod routines;
 pub mod school;
 pub mod search;
 pub mod settings;
@@ -77,6 +78,7 @@ fn v1() -> OpenApiRouter<AppState> {
     OpenApiRouter::new()
         .merge(auth::routes::router())
         .merge(settings::router())
+        .merge(routines::router())
         .merge(areas::router())
         .merge(demo::router())
         .merge(goals::router())

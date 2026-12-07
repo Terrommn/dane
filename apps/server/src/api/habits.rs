@@ -566,6 +566,7 @@ async fn put_entry(
     let t = today(&s, tz);
     let status = EntryStatus::parse(&b.status)?;
     validate_entry(status, b.reason.as_deref(), b.quantity)?;
+    super::routines::validate_quantity(&s.pool, auth.user_id, id, status, b.quantity).await?;
     let loaded = load_habits(&s.pool, auth.user_id, tz, date, date, true).await?;
     let h = loaded
         .iter()

@@ -198,6 +198,7 @@ async fn put_checkin(
         let status = e.status.as_deref().map(EntryStatus::parse).transpose()?;
         if let Some(st) = status {
             validate_entry(st, e.reason.as_deref(), e.quantity)?;
+            super::routines::validate_quantity(&s.pool, auth.user_id, e.habit_id, st, e.quantity).await?;
         }
         entry_ops.push((e.habit_id, status, e.quantity, e.reason));
     }
@@ -371,6 +372,7 @@ pub struct GoalBrief {
 
 #[derive(Serialize, ToSchema)]
 pub struct DayView {
+    pub morning_routine: persistence::repos::routines::MorningRoutine,
     pub date: NaiveDate,
     pub today: NaiveDate,
     pub timezone: String,
@@ -516,6 +518,7 @@ async fn day_view(
         expenses_count: count,
     };
     Ok(Json(DayView {
+        morning_routine: persistence::repos::routines::get(&s.pool, auth.user_id).await?,
         date,
         today: t,
         timezone: st.timezone.clone(),

@@ -5883,6 +5883,110 @@
         }
       }
     },
+    "/morning-routine": {
+      "get": {
+        "tags": [
+          "routines"
+        ],
+        "operationId": "get_morning_routine",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MorningRoutine"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "routines"
+        ],
+        "operationId": "put_morning_routine",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MorningRoutine"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/morning-routine/templates/{key}": {
+      "post": {
+        "tags": [
+          "routines"
+        ],
+        "summary": "Las plantillas son puntos de partida explícitos; no reemplazan rutinas ya configuradas.",
+        "operationId": "post_morning_routine_templates_key",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineTemplateBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MorningRoutine"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/notes": {
       "get": {
         "tags": [
@@ -11004,6 +11108,7 @@
           {
             "type": "object",
             "required": [
+              "morning_routine",
               "date",
               "today",
               "timezone",
@@ -11024,6 +11129,9 @@
               "generated_at"
             ],
             "properties": {
+              "morning_routine": {
+                "$ref": "#/components/schemas/MorningRoutine"
+              },
               "date": {
                 "type": "string",
                 "format": "date"
@@ -14953,6 +15061,30 @@
           }
         }
       },
+      "MorningRoutine": {
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "items"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Cero indica que todavía no se ha configurado."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutineItem"
+            }
+          }
+        }
+      },
       "NewCapture": {
         "type": "object",
         "required": [
@@ -17178,6 +17310,64 @@
           },
           "from_subscription": {
             "type": "boolean"
+          }
+        }
+      },
+      "RoutineBody": {
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "items"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutineItem"
+            }
+          }
+        }
+      },
+      "RoutineItem": {
+        "type": "object",
+        "required": [
+          "habit_id",
+          "input_mode"
+        ],
+        "properties": {
+          "habit_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "input_mode": {
+            "type": "string",
+            "description": "checkbox | value (dato obligatorio) | counter (suma rápida)."
+          },
+          "increment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RoutineTemplateBody": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },

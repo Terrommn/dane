@@ -2007,6 +2007,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/morning-routine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_morning_routine"];
+        put: operations["put_morning_routine"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/morning-routine/templates/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Las plantillas son puntos de partida explícitos; no reemplazan rutinas ya configuradas. */
+        post: operations["post_morning_routine_templates_key"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/notes": {
         parameters: {
             query?: never;
@@ -3565,6 +3598,7 @@ export interface components {
             done_count: number;
         };
         DayView: components["schemas"]["CheckinFull"] & {
+            morning_routine: components["schemas"]["MorningRoutine"];
             /** Format: date */
             date: string;
             /** Format: date */
@@ -4827,6 +4861,15 @@ export interface components {
             /** Format: int64 */
             consumption_net_cents: number;
         };
+        MorningRoutine: {
+            name: string;
+            /**
+             * Format: int32
+             * @description Cero indica que todavía no se ha configurado.
+             */
+            version: number;
+            items: components["schemas"]["RoutineItem"][];
+        };
         NewCapture: {
             intent: string;
             text: string;
@@ -5466,6 +5509,23 @@ export interface components {
             /** Format: uuid */
             budget_item_id?: string | null;
             from_subscription: boolean;
+        };
+        RoutineBody: {
+            name: string;
+            /** Format: int32 */
+            version: number;
+            items: components["schemas"]["RoutineItem"][];
+        };
+        RoutineItem: {
+            /** Format: uuid */
+            habit_id: string;
+            /** @description checkbox | value (dato obligatorio) | counter (suma rápida). */
+            input_mode: string;
+            increment?: string | null;
+        };
+        RoutineTemplateBody: {
+            /** Format: int32 */
+            version: number;
         };
         RubroSpend: {
             /** Format: uuid */
@@ -10136,6 +10196,89 @@ export interface operations {
                 };
             };
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_morning_routine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MorningRoutine"];
+                };
+            };
+        };
+    };
+    put_morning_routine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoutineBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MorningRoutine"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    post_morning_routine_templates_key: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoutineTemplateBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MorningRoutine"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

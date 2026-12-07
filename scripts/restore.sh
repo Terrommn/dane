@@ -14,6 +14,7 @@ fi
 # se excluyen del listado para no intentar borrarlas/recrearlas con el rol de la app.
 LIST="$(mktemp)"; trap 'rm -f "$LIST"' EXIT
 pg_restore --list "$FILE" | grep -v ' EXTENSION ' > "$LIST"
-CLEAN=(); [ "$tables" != "0" ] && CLEAN=(--clean --if-exists)
-pg_restore "${CLEAN[@]}" --use-list="$LIST" --no-owner --no-privileges --exit-on-error --dbname="$TARGET_DATABASE_URL" "$FILE"
+# Bash 3.2 (macOS) trata un array vacío como no definido con set -u; "$@" sí admite cero argumentos.
+if [ "$tables" != "0" ]; then set -- --clean --if-exists; else set --; fi
+pg_restore "$@" --use-list="$LIST" --no-owner --no-privileges --exit-on-error --dbname="$TARGET_DATABASE_URL" "$FILE"
 echo "✓ Restaurado en la BD destino"
