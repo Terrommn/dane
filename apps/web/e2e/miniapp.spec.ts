@@ -8,7 +8,7 @@ test("Mini App: initData firmado autentica con Bearer en memoria y conserva la f
   const initData = signedInitData(111);
   await page.goto(`/hoy?date=2026-11-10#tgWebAppData=${encodeURIComponent(initData)}&tgWebAppVersion=8.0`);
   await expect(page).toHaveURL(/\/hoy\?date=2026-11-10/);
-  await expect(page.locator("fieldset", { hasText: "Energía (1–5)" })).toBeVisible();
+  await expect(page.getByLabel("Peso (kg, opcional)")).toBeVisible();
   await expect(page.getByText(/10 de noviembre|2026-11-10/).first()).toBeVisible();
   // Sin cookies de sesión: el token Bearer vive solo en memoria.
   const cookies = await context.cookies();
@@ -24,5 +24,5 @@ test("Mini App: initData alterado no inicia sesión", async ({ page }) => {
   const forged = signedInitData(111).replace("%22id%22%3A111", "%22id%22%3A222");
   await page.goto(`/hoy#tgWebAppData=${encodeURIComponent(forged)}&tgWebAppVersion=8.0`);
   await expect(page.getByText(/no se pudo|verificar|vuelve a abrir/i).first()).toBeVisible();
-  await expect(page.locator("fieldset", { hasText: "Energía (1–5)" })).toHaveCount(0);
+  await expect(page.getByLabel("Peso (kg, opcional)")).toHaveCount(0);
 });

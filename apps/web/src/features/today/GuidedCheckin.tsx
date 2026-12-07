@@ -11,7 +11,7 @@ import type { Schemas } from "../../lib/api";
 import { formatMoney } from "../../lib/format";
 import { HabitStatusControl } from "../habits/HabitStatusControl";
 import { asToday } from "../habits/habitsApi";
-import { type CheckinForm, ENERGY_LABEL, type HabitMark } from "./checkin";
+import type { CheckinForm, HabitMark } from "./checkin";
 import { ListEditor } from "./ListEditor";
 import { parsePesosToCents } from "./numbers";
 
@@ -120,36 +120,9 @@ export function GuidedCheckin(p: Props) {
   );
 }
 
-function EnergyScale({ form, update }: Pick<Props, "form" | "update">) {
-  return (
-    <fieldset>
-      <legend className="sr-only">Energía del 1 al 5</legend>
-      <div className="grid grid-cols-5 gap-2">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <label key={n}>
-            <input
-              type="radio"
-              name="guided-energy"
-              className="peer sr-only"
-              checked={form.energy === n}
-              onChange={() => update({ energy: n })}
-            />
-            <span className="flex aspect-square cursor-pointer items-center justify-center rounded-2xl border border-line bg-surface text-xl peer-checked:border-accent peer-checked:bg-accent-soft peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
-              {n}
-            </span>
-          </label>
-        ))}
-      </div>
-      <div className="mt-2 flex justify-between text-xs text-muted">
-        <span>Agotado</span>
-        <span>{form.energy ? ENERGY_LABEL[form.energy] : "Sin responder"}</span>
-        <span>A tope</span>
-      </div>
-    </fieldset>
-  );
-}
-
 function morningSteps(p: Props): Step[] {
+  // Sin pregunta de energía (07/12/2026): al usuario no le aportaba nada y alargaba el check-in. El campo sigue en la
+  // base de datos para no perder el historial; solo dejó de preguntarse.
   const { form, update, view } = p;
   const cents = parsePesosToCents(form.planned_spend_amount);
   const openTasks = view.tasks_by_area.flatMap((a) => a.tasks).filter((t) => t.status !== "done");
@@ -160,13 +133,6 @@ function morningSteps(p: Props): Step[] {
     ...view.habits.other,
   ].filter((h) => asToday(h.progress).required_today);
   const steps: Step[] = [
-    {
-      key: "energia",
-      tag: "Cómo estás",
-      question: "¿Con cuánta energía despertaste?",
-      why: "Del 1 (agotado) al 5 (a tope). Con el tiempo verás qué días y hábitos te dan más energía.",
-      body: <EnergyScale form={form} update={update} />,
-    },
     {
       key: "peso",
       tag: "Tu cuerpo",
@@ -324,13 +290,10 @@ function eveningSteps(p: Props): Step[] {
     {
       key: "cierre",
       tag: "Cerrar",
-      question: form.energy ? "¿Algo más antes de cerrar?" : "¿Cómo terminó tu energía hoy?",
-      why: form.energy
-        ? "Notas libres, opcionales. Al cerrar, el bot no te vuelve a escribir hoy."
-        : "No la anotaste en la mañana. Del 1 al 5; luego, notas opcionales.",
+      question: "¿Algo más antes de cerrar?",
+      why: "Notas libres, opcionales. Al cerrar, el bot no te vuelve a escribir hoy.",
       body: (
         <div className="space-y-5">
-          {!form.energy && <EnergyScale form={form} update={update} />}
           <TextArea
             label="Notas (opcional)"
             rows={4}

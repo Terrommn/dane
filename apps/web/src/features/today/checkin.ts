@@ -3,7 +3,7 @@
 // * `formFromFull` convierte la respuesta del servidor (CheckinFull / DayView aplanado) en el formulario.
 // * `buildPatch` produce un guardado PARCIAL: solo los campos que cambiaron respecto de la base sobre la que se editó
 //   (campo ausente = sin cambio; `null` explícito = borrar → "sin dato", que nunca es 0 ni "no").
-// * Las secciones son opcionales: un check-in con solo energía es válido.
+// * Las secciones son opcionales: un check-in con solo el peso es válido.
 import type { Schemas } from "../../lib/api";
 import { parsePesosToCents, parseQuantity, parseWeight } from "./numbers";
 
@@ -245,14 +245,6 @@ export function serverAsPatch(current: FullLike): Record<string, unknown> {
     })),
   };
 }
-
-export const ENERGY_LABEL: Record<number, string> = {
-  1: "Muy baja",
-  2: "Baja",
-  3: "Normal",
-  4: "Alta",
-  5: "Muy alta",
-};
 
 export const HABIT_STATUS_LABEL: Record<HabitStatus | "unrecorded", string> = {
   done: "Cumplido",
