@@ -529,19 +529,6 @@ function CheckinEditor({
           onChange={(e) => set({ weight_kg: nn(e.target.value) })}
         />
         <SelectField
-          label="Energía (1–5)"
-          value={c.energy === null ? "" : String(c.energy)}
-          disabled={readOnly}
-          onChange={(e) => set({ energy: e.target.value === "" ? null : Number(e.target.value) })}
-        >
-          <option value="">Sin dato</option>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField
           label="Ejercicio"
           value={triValue(c.exercise)}
           disabled={readOnly}

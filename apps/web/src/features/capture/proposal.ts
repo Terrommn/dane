@@ -89,7 +89,7 @@ export const INTENTS: { value: string; label: string; hint: string; command: str
   {
     value: "daily",
     label: "Daily",
-    hint: "Lo que pasó hoy: log, reflexión, peso, energía, gastos…",
+    hint: "Lo que pasó hoy: log, reflexión, peso, gastos…",
     command: "/daily",
   },
   {
@@ -262,7 +262,8 @@ export function cleanProposal(p: Proposal, allowed: readonly string[]): Proposal
   const checkin = p.checkin
     ? {
         weight_kg: trimOrNull(p.checkin.weight_kg),
-        energy: p.checkin.energy,
+        // La energía ya no se muestra en el editor: se descarta para no guardar un dato que el usuario no vio.
+        energy: null,
         exercise: p.checkin.exercise,
         reading: p.checkin.reading,
         planned_spend: trimOrNull(p.checkin.planned_spend),

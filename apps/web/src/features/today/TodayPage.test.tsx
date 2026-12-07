@@ -60,7 +60,7 @@ const habit = {
   version: 1,
   updated_at: "",
 };
-function dayView(energy: number | null, version: number) {
+function dayView(weight: string | null, version: number) {
   return {
     date: DATE,
     today: "2026-01-05",
@@ -75,7 +75,7 @@ function dayView(energy: number | null, version: number) {
         : {
             id: "c1",
             on_date: DATE,
-            energy,
+            weight_kg: weight,
             planned_spend_none: false,
             notes_md: "",
             version,
@@ -175,10 +175,10 @@ describe("Hoy (check-in)", () => {
     let saved = false;
     handler = ({ method, path }) => {
       if (method === "GET" && path === `/api/v1/checkins/${DATE}/view`)
-        return json(200, saved ? dayView(4, 1) : dayView(null, 0));
+        return json(200, saved ? dayView("72.5", 1) : dayView(null, 0));
       if (method === "PUT" && path === `/api/v1/checkins/${DATE}`) {
         saved = true;
-        const v = dayView(4, 1);
+        const v = dayView("72.5", 1);
         return json(200, {
           checkin: v.checkin,
           version: 1,
@@ -191,9 +191,8 @@ describe("Hoy (check-in)", () => {
       return json(404, { error: { code: "not_found", message: "No encontrado" } });
     };
     renderToday();
-    expect(await screen.findByText("Sin registrar (no es 0)")).toBeTruthy();
+    expect(await screen.findByLabelText("Peso (kg, opcional)")).toBeTruthy();
     expect(screen.getByText(/1\/4 esta semana/)).toBeTruthy();
-    fireEvent.click(screen.getByText("4", { selector: "span" }));
     fireEvent.change(screen.getByLabelText("Peso (kg, opcional)"), { target: { value: "72,5" } });
     fireEvent.click(screen.getAllByLabelText(/Cumplido/)[0] as HTMLElement);
     fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
@@ -201,7 +200,6 @@ describe("Hoy (check-in)", () => {
     const put = puts[0];
     expect(put?.body).toEqual({
       version: 0,
-      energy: 4,
       weight_kg: "72.5",
       habits: [{ habit_id: "h-ex", status: "done", reason: null, quantity: null }],
     });
@@ -215,8 +213,8 @@ describe("Hoy (check-in)", () => {
       throw new TypeError("Failed to fetch");
     };
     renderToday();
-    await screen.findByText("Sin registrar (no es 0)");
-    fireEvent.click(screen.getByText("2", { selector: "span" }));
+    await screen.findByLabelText("Peso (kg, opcional)");
+    fireEvent.change(screen.getByLabelText("Peso (kg, opcional)"), { target: { value: "70" } });
     fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
     expect(await screen.findByText("Pendiente de sincronizar")).toBeTruthy();
     expect(screen.queryByText("Guardado", { selector: "[role=status]" })).toBeNull();
@@ -225,7 +223,7 @@ describe("Hoy (check-in)", () => {
   it("409: muestra el conflicto con mi versión y la del servidor", async () => {
     handler = ({ method }) => {
       if (method === "GET") return json(200, dayView(null, 0));
-      const current = dayView(2, 2);
+      const current = dayView("80.0", 2);
       return json(409, {
         error: {
           code: "conflict",
@@ -242,15 +240,15 @@ describe("Hoy (check-in)", () => {
       });
     };
     renderToday();
-    await screen.findByText("Sin registrar (no es 0)");
-    fireEvent.click(screen.getByText("5", { selector: "span" }));
+    await screen.findByLabelText("Peso (kg, opcional)");
+    fireEvent.change(screen.getByLabelText("Peso (kg, opcional)"), { target: { value: "75" } });
     fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
     expect(await screen.findByText("Conflicto: revisa los cambios")).toBeTruthy();
     const dialog = await screen.findByRole("dialog");
-    expect(within(dialog).getAllByText("Energía").length).toBeGreaterThan(0);
+    expect(within(dialog).getAllByText("Peso").length).toBeGreaterThan(0);
     expect(within(dialog).getAllByText("Mi versión").length).toBeGreaterThan(0);
-    // Mi valor (5) y el del servidor (2), uno junto al otro; nada se guardó todavía.
-    expect(within(dialog).getAllByText("5").length).toBeGreaterThan(0);
-    expect(within(dialog).getAllByText("2").length).toBeGreaterThan(0);
+    // Mi valor (75) y el del servidor (80.0), uno junto al otro; nada se guardó todavía.
+    expect(within(dialog).getAllByText(/^75/).length).toBeGreaterThan(0);
+    expect(within(dialog).getAllByText(/^80/).length).toBeGreaterThan(0);
   });
 });

@@ -12,7 +12,7 @@ y la misma web funciona en el navegador y como PWA instalable.
   el check-in guiado, tarjetas de objetivo del mes, hábitos de hoy, racha y peso, e interruptores para marcar los
   hábitos del día. En escritorio, fondo animado de planos dibujado en código (SVG, sin video); en el teléfono, vista
   mínima con barra inferior **Hoy · ＋ · Menú**.
-* **Check-in guiado** (`/hoy?guiado=manana|noche`): paso a paso. Mañana: energía, peso, gasto y resumen del día.
+* **Check-in guiado** (`/hoy?guiado=manana|noche`): paso a paso. Mañana: peso, gasto y resumen del día.
   Noche: hábitos, bitácora, reflexión y cierre. Usa el mismo borrador, cola offline y control de conflictos que el
   formulario completo de `/hoy`.
 * **Navegación**: en escritorio, barra lateral con Inicio y secciones colapsables (Objetivos, Organizar, Finanzas,

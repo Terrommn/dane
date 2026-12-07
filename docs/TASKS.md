@@ -89,6 +89,7 @@ Resumen: 65 completadas · 0 en curso · 0 pendientes · 1 bloqueadas externamen
 | Fondo de planos animado en Inicio | ✅ completed | `Blueprint.tsx`, D-037 |
 | Llaves de prueba OIDC generadas (CI fallaba al compilar `auth_oidc`) | ✅ completed | `scripts/gen-test-keys.mjs`, paso en `verify.sh` |
 | Escaneo de secretos en CI (gitleaks) | ✅ completed | job `secrets` en `.github/workflows/ci.yml`, `.gitleaks.toml` |
+| Check-in sin pregunta de energía | ✅ completed | `GuidedCheckin.tsx`, `TodayPage.tsx`, D-039 |
 | Usabilidad de configuración de hábitos y objetivos | ⏳ pending | — |
 | Integrar el bot externo de gastos por audio | ⏳ pending | Documentar el mapeo de campos antes de escribir código |
 | Credenciales de Google en producción | ⏳ pending | USER_SETUP §6 |

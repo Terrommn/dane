@@ -26,7 +26,6 @@ import {
   type CheckinDraft,
   type CheckinForm,
   draftToLocal,
-  ENERGY_LABEL,
   formFromFull,
   type HabitMark,
   isDirty,
@@ -310,36 +309,7 @@ function CheckinEditor({
 
       <Card title="Cómo estás">
         <div className="grid gap-4 sm:grid-cols-2">
-          <fieldset>
-            <legend className="mb-1 text-sm font-medium">Energía (1–5)</legend>
-            <div className="flex flex-wrap gap-1.5">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <label key={n}>
-                  <input
-                    type="radio"
-                    name={`energy-${date}`}
-                    className="peer sr-only"
-                    checked={form.energy === n}
-                    onChange={() => update({ energy: n })}
-                  />
-                  <span
-                    title={ENERGY_LABEL[n]}
-                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-line text-lg peer-checked:bg-accent peer-checked:text-accent-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent"
-                  >
-                    {n}
-                  </span>
-                </label>
-              ))}
-              {form.energy !== null && (
-                <Button variant="ghost" size="sm" onClick={() => update({ energy: null })}>
-                  Sin dato
-                </Button>
-              )}
-            </div>
-            <p className="mt-1 text-xs text-muted">
-              {form.energy ? ENERGY_LABEL[form.energy] : "Sin registrar (no es 0)"}
-            </p>
-          </fieldset>
+          {/* Sin energía: se quitó del check-in porque no aportaba (ver GuidedCheckin). */}
           <TextField
             label="Peso (kg, opcional)"
             inputMode="decimal"
