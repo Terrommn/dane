@@ -78,3 +78,8 @@ Cuando hay una versión nueva, **Actualizar** espera su activación y recarga la
 ## Inicio personalizable
 
 El botón «Mi configuración» de Inicio abre los ajustes de tu cuenta. En «Mi inicio» puedes ocultar o mostrar el resumen, check-in, objetivo del mes, indicadores de hábitos, racha, peso, lista de objetivos, enlace a estadísticas y fondo animado. Las preferencias se guardan en tu cuenta y se comparten entre dispositivos; no borran registros ni afectan a otras cuentas. Las tarjetas exclusivas de escritorio mantienen ese comportamiento.
+
+### Inicio Salvia
+El dashboard muestra prioridad y agenda del día, tu rutina con cantidades y estados reales, objetivos y peso. **Mi configuración** permite elegir qué ver por cuenta, con controles separados para agenda, prioridad y rutina. Los registros guardados en web, móvil y Telegram se consultan desde la misma cuenta; Inicio se refresca al recuperar foco y cada minuto mientras está visible y conectado.
+
+El diseño mate Salvia claro/oscuro se comparte con las demás páginas y la Mini App de Telegram. El sidebar conserva todos los módulos, puede plegarse y muestra una selección que se desplaza entre enlaces. El logo de tres círculos gira suavemente y respeta movimiento reducido. La PWA abre en Inicio.

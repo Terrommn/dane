@@ -93,3 +93,12 @@ const q = useSyncQueue();  // items, pending, conflicts, errors, flush, resolve(
 ## Configuración de Inicio
 
 `HomePage` ofrece «Mi configuración» → `/ajustes#mi-inicio`. `HomeSection` guarda indicadores booleanos `home_*` dentro de `UserSettings.modules`, conservando las demás claves; `homePreferences.ts` define las opciones. Ausencia de una clave mantiene la sección visible. Se reutilizan la persistencia por cuenta y los conflictos de versión de ajustes, sin nueva API ni almacenamiento local. El acceso a configuración permanece disponible aunque se oculten todas las secciones.
+
+### Diseño Salvia de producción
+`features/home/HomePage.tsx` y `home-salvia.css` renderizan el dashboard con `useDayView` y `useDashboard`: prioridad desde tareas pendientes, agenda real, rutina de la cuenta con cantidades y estado, objetivo y peso. Se conservan helpers exportados y navegación a los formularios existentes. Hábitos cuantitativos o acciones offline abren Mi día para usar sus validaciones y cola. Las acciones simples mantienen API, conflictos y estados de error. Se refrescan datos cada minuto solo con conexión y pestaña visible.
+
+`layout/AppShell.tsx` y `salvia-shell.css` conservan rutas, módulos, grupos, preferencias de plegado, accesos móviles, Mini App, sincronización y actualización PWA. Una sola superficie de selección CSS se posiciona sobre el enlace activo. El riel es predeterminado sin sobrescribir una preferencia guardada. `components/liquid/SoftLogo.tsx` anima los tres círculos con un giro de 22 s y reduce-motion. Se retiraron el laboratorio, el bypass de sesión de desarrollo y el shader Waterline; no hay interfaces ficticias en Inicio.
+
+`features/settings/PersonalSettingsButton.tsx` usa preferencias reales `/settings`, versión y resolución de conflictos en un diálogo nativo anclado al botón (apertura de 440 ms). La página completa `/ajustes` sigue disponible, también en móvil. Los nombres de cuenta vienen de `/me`; no hay perfiles personales hardcodeados. Las opciones nuevas `home_priority`, `home_agenda` y `home_routine` son claves booleanas de `settings.modules`; ausencia = visible.
+
+`index.css` centraliza tokens Salvia y componentes comunes. Se conserva `data-theme` de Telegram, esquema de sistema como fallback, safe areas y navegación nativa. La PWA abre `/`; los enlaces del bot continúan apuntando a su destino específico. Sin nuevas dependencias ni cambios de esquema/API.

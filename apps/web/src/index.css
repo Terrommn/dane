@@ -1,65 +1,48 @@
 @import "tailwindcss";
 
-/* Tokens de color. En la Mini App se sobrescriben con el tema de Telegram (--tg-*). Contraste AA verificado para
-   texto normal sobre --c-bg / --c-surface en claro y oscuro. */
+/* Salvia comparte identidad entre web y Mini App. data-theme contiene el esquema resuelto por la app
+   o Telegram; el sistema solo es fallback. Los --tg-* no sustituyen pares de color accesibles. */
 :root {
-  --c-bg: var(--tg-bg, #f8fafc);
-  --c-surface: var(--tg-section, #ffffff);
-  --c-surface-2: var(--tg-bg-2, #f1f5f9);
-  --c-text: var(--tg-text, #0f172a);
-  --c-muted: var(--tg-hint, #475569);
-  --c-border: #cbd5e1;
-  --c-accent: var(--tg-button, #0f766e);
-  --c-accent-text: var(--tg-button-text, #ffffff);
-  --c-link: var(--tg-link, #0f766e);
-  --c-danger: var(--tg-danger, #b91c1c);
-  --c-ok: #15803d;
-  --c-warn: #a16207;
+  color-scheme: light;
+  --c-bg: light-dark(#e8ede5, #202b25);
+  --c-surface: light-dark(#eff3eb, #2b3830);
+  --c-surface-2: light-dark(#dce4d7, #344339);
+  --c-text: light-dark(#293e30, #e5eee1);
+  --c-muted: light-dark(#52634f, #b4c4ae);
+  --c-border: light-dark(#a3b39c, #63765e);
+  --c-accent: light-dark(#426347, #b0c9a5);
+  --c-accent-2: light-dark(#36573b, #c6dbbc);
+  --c-accent-soft: light-dark(#d7e3d0, #3b4e3d);
+  --c-accent-text: light-dark(#ffffff, #203025);
+  --c-link: light-dark(#365b3d, #c1dbb6);
+  --c-danger: light-dark(#a52c30, #ffb1ad);
+  --c-danger-bg: light-dark(#a52c30, #983035);
+  --c-ok: light-dark(#28613d, #a2d6ad);
+  --c-warn: light-dark(#785214, #e8ca83);
+  --c-shadow: 0 5px 14px light-dark(rgb(68 88 59 / 0.12), rgb(8 17 11 / 0.25)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.65), rgb(201 223 191 / 0.08));
+  --c-glow: 0 0 0 1px var(--c-border);
+  --c-sb-bg: var(--c-bg);
+  --c-sb-text: var(--c-text);
+  --c-sb-muted: var(--c-muted);
+  --c-sb-hover: var(--c-surface);
+  --c-sb-active: var(--c-accent-soft);
+  --c-sb-active-text: var(--c-link);
+  --c-sb-border: var(--c-border);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
-  color-scheme: light;
 }
 
-/* Tema "Ámbar" (rediseño premium elegido por el usuario a partir de una referencia de dashboard): negro cálido con
-   acentos ámbar. La web/PWA siempre usa esta paleta (no depende de prefers-color-scheme) porque es la identidad visual,
-   no un modo nocturno. La Mini App NO la usa ([data-telegram]): ahí manda el tema de Telegram para verse nativa.
-   Contrastes AA medidos (texto normal): text/surface 16.0, muted/surface 6.4, muted/surface-2 6.0,
-   link/surface 9.2, accent-text/accent 7.0, sidebar-muted/sidebar 5.3. */
-:root:not([data-telegram]) {
-  --c-bg: #0a0908;
-  --c-surface: #131110;
-  --c-surface-2: #1b1816;
-  --c-text: #f1ece6;
-  --c-muted: #a0958c;
-  --c-border: #2a2522;
-  --c-accent: #f07a2e;
-  --c-accent-2: #f6a35a;
-  --c-accent-soft: #2a1a10;
-  --c-accent-text: #140b05;
-  /* Más claro que --c-accent: el naranja base como texto pequeño cansa y los enlaces abundan. */
-  --c-link: #f6a35a;
-  --c-danger: #f87171;
-  --c-ok: #6fd39b;
-  --c-warn: #fbbf24;
-  --c-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 18px 50px rgb(0 0 0 / 0.45);
-  /* Resplandor del borde de la imagen principal (como el banner de la referencia). */
-  --c-glow: 0 0 0 1px rgb(240 122 46 / 0.18), 0 0 48px rgb(240 122 46 / 0.22);
-  --c-sb-bg: #100e0d;
-  --c-sb-text: #d8d0c8;
-  --c-sb-muted: #8f857d;
-  --c-sb-hover: #1b1816;
-  --c-sb-active: #2a1a10;
-  --c-sb-active-text: #f6a35a;
-  --c-sb-border: #221e1b;
+:root[data-theme="dark"] {
   color-scheme: dark;
 }
-:root[data-telegram][data-theme="dark"] {
-  --c-border: #3b4a63;
-  --c-ok: #4ade80;
-  --c-warn: #facc15;
-  color-scheme: dark;
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
@@ -73,9 +56,10 @@
   --color-accent-fg: var(--c-accent-text);
   --color-link: var(--c-link);
   --color-danger: var(--c-danger);
+  --color-danger-bg: var(--c-danger-bg);
   --color-ok: var(--c-ok);
   --color-warn: var(--c-warn);
-  /* Tokens nuevos del tema Medianoche. Los fallbacks mantienen la Mini App (que no los define) igual que antes. */
+  /* Alias compartidos por páginas y navegación. */
   --color-accent-2: var(--c-accent-2, var(--c-accent));
   --color-accent-soft: var(--c-accent-soft, var(--c-surface-2));
   --color-sb: var(--c-sb-bg, var(--c-surface));

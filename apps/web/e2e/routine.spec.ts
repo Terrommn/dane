@@ -34,6 +34,17 @@ test("rutina propia: configurar, completar y recargar sin mezclar cuentas", asyn
   await page.goto(`/hoy?date=${todayLocal()}&guiado=manana`);
   await expect(page.getByLabel("Cantidad de Moverme (min) · obligatoria")).toHaveValue("15");
   await expect(page.getByLabel("Cantidad de Leer (páginas) · obligatoria")).toHaveValue("1");
+  // Otra sesión de la misma cuenta ve el registro guardado desde la mañana móvil.
+  const sameAccount = await browser.newContext();
+  try {
+    const dashboard = await sameAccount.newPage();
+    await devLogin(dashboard, 222, "/");
+    await dashboard.goto("/");
+    const routine = dashboard.getByRole("region", {name:"Mi lista de prueba"});
+    await expect(routine).toBeVisible();
+    await expect(routine.getByText(/Hecho · 15/)).toBeVisible();
+    await expect(routine.getByText("Check-in de mañana guardado.")).toBeVisible();
+  } finally { await sameAccount.close(); }
   const other = await browser.newContext();
   const otherPage = await other.newPage();
   await devLogin(otherPage, 111, "/rutina");

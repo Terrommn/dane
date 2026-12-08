@@ -1,0 +1,122 @@
+/* El shell consume el tema global, también en Telegram: no impone otra paleta. */
+.salvia-shell {
+  --shell-surface: var(--clay-surface, var(--c-surface));
+  --shell-light: light-dark(rgb(255 255 255 / .65), rgb(201 223 191 / .12));
+  --shell-shadow: var(--clay-shadow, color-mix(in srgb, var(--c-bg) 85%, black));
+}
+.salvia-sidebar {
+  background: var(--c-bg);
+  border-right: 1px solid var(--clay-line, var(--c-border));
+  transition: width 260ms cubic-bezier(.2,.75,.25,1);
+  padding-bottom: var(--safe-bottom);
+}
+.salvia-sidebar-heading {
+  display: flex;
+  min-height: 104px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px;
+}
+.salvia-sidebar-heading.is-rail {
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 10px 16px;
+}
+.salvia-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-text);
+  text-decoration: none;
+  font: 34px/1 var(--font-serif, Georgia, serif);
+  letter-spacing: -1.5px;
+}
+.salvia-logo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  --clay-surface: var(--c-surface);
+  --clay-shadow: var(--shell-shadow);
+  --clay-light: var(--shell-light);
+}
+.salvia-logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.salvia-rail-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  cursor: pointer;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  color: var(--c-muted);
+  background: transparent;
+  transition: background 180ms, color 180ms;
+}
+.salvia-sidebar-nav { scrollbar-width: thin; scrollbar-color: var(--c-border) transparent; }
+.salvia-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: var(--c-muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 200ms, box-shadow 200ms, color 200ms, border-color 200ms;
+}
+.salvia-nav-link.is-rail { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.salvia-nav-link > span:first-child { color: inherit; }
+.salvia-nav-link:hover, .salvia-rail-toggle:hover {
+  color: var(--c-text);
+  background: color-mix(in srgb, var(--shell-surface) 65%, transparent);
+}
+.salvia-nav-link.is-active {
+  color: var(--c-text);
+  font-weight: 600;
+  background: var(--shell-surface);
+  border-color: var(--shell-light);
+  box-shadow: 3px 4px 9px var(--shell-shadow), -2px -2px 7px var(--shell-light), inset 1px 1px 1px var(--shell-light);
+}
+.salvia-topbar {
+  background: color-mix(in srgb, var(--c-bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+}
+.salvia-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 8px 15px;
+  margin-right: auto;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  color: var(--c-text);
+  font-size: 12px;
+  text-decoration: none;
+}
+.salvia-action, .salvia-settings, .salvia-avatar { background: var(--shell-surface); }
+.salvia-action:hover, .salvia-settings:hover { box-shadow: 2px 3px 7px var(--shell-shadow), inset 1px 1px 1px var(--shell-light); }
+.salvia-bottomnav {
+  border-top: 1px solid var(--c-border);
+  background: color-mix(in srgb, var(--c-bg) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+.salvia-bottomnav a[aria-current="page"] { color: var(--c-link); }
+.salvia-bottomnav a[aria-label="Capturar"][aria-current="page"] { color: var(--c-accent-text); }
+@media (max-width: 767px) {
+  .salvia-brand { font-size: 28px; }
+  .salvia-logo { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salvia-sidebar, .salvia-nav-link, .salvia-rail-toggle { transition: none; }
+}
+/* Una sola selección recorre la navegación, sin cápsula grande ni refracción sobre el texto. */
+.salvia-sidebar-nav{position:relative;isolation:isolate}.salvia-selection-bubble{position:absolute;top:0;left:0;pointer-events:none;z-index:-1;border:1px solid var(--shell-light);border-radius:14px;background:linear-gradient(135deg,#ffffff20,#ffffff04),var(--shell-surface);box-shadow:inset 1px 1px 1px var(--shell-light),3px 4px 10px color-mix(in srgb,var(--c-text) 8%,transparent);transition:transform 320ms cubic-bezier(.2,.75,.25,1),width 260ms,height 260ms}.salvia-nav-link.is-active{background:transparent;box-shadow:none;border-color:transparent}@media(prefers-reduced-motion:reduce){.salvia-selection-bubble{transition:none}}

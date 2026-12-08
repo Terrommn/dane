@@ -10,7 +10,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-accent text-accent-fg hover:opacity-90",
   secondary: "bg-surface text-fg border border-line hover:bg-surface-2",
   ghost: "text-fg hover:bg-surface-2",
-  danger: "bg-danger text-white hover:opacity-90",
+  danger: "bg-danger-bg text-white hover:opacity-90",
 };
 const sizes: Record<Size, string> = { sm: "px-3 py-1.5 text-sm min-h-9", md: "px-4 py-2 text-base" };
 

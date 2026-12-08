@@ -51,3 +51,11 @@ Formato: ID · decisión · motivo · alternativas · estado. Se revisan al rean
 ## D042 — Visibilidad de Inicio por cuenta (08/12/2026)
 
 Se guardan claves booleanas `home_*` en el objeto existente `UserSettings.modules`, que ya admite preferencias de visibilidad por cuenta y control de versión. Se conserva el resto de claves en cada guardado. Las claves ausentes equivalen a visible para mantener el comportamiento actual. Se evita introducir plantillas con nombres personales o cambiar cuentas; cada persona modifica su propio inicio. Ocultar no elimina datos ni deshabilita recordatorios.
+
+## D043 — Waterline para explorar navegación Liquid Glass
+
+Se adapta el componente aportado por el usuario a orientación vertical, datos controlados y tokens Salvia, manteniendo shader y física de selección. Se elimina la deformación por cursor para respetar la preferencia actual. Se añade suspensión en reposo, limpieza de recursos y alternativa CSS. Configuración comparte material visual con la navegación y conserva diálogo nativo. No se introduce shadcn ni una librería de iconos: React, TypeScript, Tailwind y la carpeta UI ya existen. La decisión aplica al prototipo; no autoriza promoción a producción.
+
+## D044 — Adoptar Salvia con estado de cuenta real
+
+Se adopta la composición Salvia usando DayView, Dashboard y Settings existentes. Se conserva la separación de registros y preferencias por usuario; ningún perfil personal se fija en código. La rutina del inicio es una lectura del mismo registro de Mi día; las cantidades y cambios offline usan su formulario/cola. Se sustituye la cápsula WebGL experimental por una selección CSS contenida que sigue al enlace activo y un logo SVG de giro lento. Esto preserva legibilidad, rendimiento y todos los módulos sin simular estado ni añadir dependencias. El diálogo usa preferencias con versión/conflictos. Esta decisión reemplaza la exploración D043.

@@ -52,7 +52,7 @@ export function KpiCard({
   const toneClass =
     tone === "ok" ? "text-ok" : tone === "danger" ? "text-danger" : tone === "warn" ? "text-warn" : "";
   return (
-    <div className="min-w-0 rounded-xl border border-line bg-surface p-3">
+    <div className="min-w-0 rounded-2xl border border-line bg-surface p-3 shadow-float">
       <p className="text-sm text-muted">{label}</p>
       <p className={`mt-1 text-2xl font-semibold tabular-nums ${toneClass}`}>{value}</p>
       {sub && <p className="mt-0.5 text-sm text-muted">{sub}</p>}
@@ -72,7 +72,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={`min-w-0 rounded-2xl border border-line bg-surface p-4 ${className}`}>
+    <section className={`min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-float ${className}`}>
       {(title || actions) && (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           {title && <h2 className="text-lg font-semibold">{title}</h2>}
@@ -96,7 +96,7 @@ export function PageHeader({
   return (
     <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold">{title}</h1>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight">{title}</h1>
         {subtitle && <p className="mt-1 text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

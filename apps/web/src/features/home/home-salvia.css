@@ -1,0 +1,103 @@
+/* Inicio comparte los tokens del shell, también en Telegram y en ambos temas. */
+.home-salvia {
+  position: relative;
+  isolation: isolate;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 0 32px;
+  color: var(--c-text);
+}
+.home-salvia.salvia-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 70px 0 auto;
+  height: 430px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 30% 35%, color-mix(in srgb, var(--c-accent) 7%, transparent), transparent 70%);
+}
+.home-salvia a, .home-salvia button { touch-action: manipulation; }
+.home-salvia a:focus-visible, .home-salvia button:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 5px;
+}
+.home-salvia-topbar, .salvia-heading, .salvia-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.home-salvia-topbar { color: var(--c-muted); font-size: 12px; }
+.salvia-pill, .salvia-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 44px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  padding: 10px 18px;
+  color: var(--c-text);
+  background: var(--c-surface);
+  font-size: 13px;
+  text-decoration: none;
+}
+.salvia-welcome { padding: 42px 0 34px; max-width: 740px; }
+.home-salvia .salvia-eyebrow { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--c-muted); }
+.salvia-welcome h1 { font-family: var(--font-serif, Georgia, serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.1; letter-spacing: -.035em; margin: 14px 0 18px; text-wrap: balance; overflow-wrap: anywhere; }
+.salvia-brief { color: var(--c-muted); line-height: 1.8; max-width: 600px; font-size: 14px; }
+.salvia-primary { color: var(--c-accent-text); background: var(--c-accent); border-color: var(--c-accent); font-weight: 600; }
+.salvia-checkin { margin-top: 22px; }
+.salvia-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.home-salvia .salvia-card {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--c-border);
+  border-radius: 28px;
+  background: var(--c-surface);
+  box-shadow: 8px 12px 26px color-mix(in srgb, var(--c-text) 5%, transparent), inset 1px 1px 0 color-mix(in srgb, var(--c-bg) 55%, transparent);
+  overflow-wrap: anywhere;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.home-salvia .salvia-card h2 { font-family: var(--font-serif, Georgia, serif); font-size: 27px; line-height: 1.2; font-weight: 400; margin: 0; }
+.salvia-muted { color: var(--c-muted); line-height: 1.7; font-size: 13px; margin-top: 10px; }
+.salvia-priority { position: relative; overflow: hidden; min-height: 340px; }
+.salvia-priority .salvia-next { margin-top: 64px; }
+.home-salvia .salvia-priority h2 { max-width: 90%; margin-top: 12px; font-size: 34px; text-wrap: balance; }
+.salvia-priority .salvia-primary { margin: 26px 0 12px; }
+.salvia-orbit { position: absolute; top: 26px; right: 26px; width: 85px; height: 85px; opacity: .35; pointer-events: none; }
+.salvia-orbit span { position: absolute; inset: 0; border: 1px solid var(--c-accent); border-radius: 50%; }
+.salvia-orbit span:nth-child(2) { transform: translate(-15px, 15px); }
+.salvia-orbit span:nth-child(3) { transform: translate(8px, 24px); }
+.salvia-counter { flex-shrink: 0; border: 1px solid var(--c-border); border-radius: 999px; padding: 5px 10px; color: var(--c-muted); font-size: 11px; }
+.salvia-hint { font-size: 12px; line-height: 1.6; color: var(--c-muted); margin-top: 5px; }
+.salvia-empty { padding: 30px 0; color: var(--c-muted); font-size: 14px; }
+.salvia-events, .salvia-routine { list-style: none; margin: 20px 0; padding: 0; }
+.salvia-events li { display: flex; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--c-border); }
+.salvia-events time { width: 76px; flex-shrink: 0; color: var(--c-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.salvia-events strong { font-size: 14px; font-weight: 500; }
+.salvia-text-link { display: inline-flex; align-items: center; gap: 24px; min-height: 44px; margin-top: 12px; color: var(--c-link); font-size: 13px; text-decoration: none; }
+.salvia-routine li { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--c-border); font-size: 14px; }
+.salvia-check { display: grid; place-items: center; width: 25px; height: 25px; flex-shrink: 0; border: 1px solid var(--c-border); border-radius: 8px; color: var(--c-accent); background: var(--c-surface-2); }
+.salvia-done { color: var(--c-muted); text-decoration: line-through; }
+.salvia-number { margin-top: 24px; font-size: 44px; font-weight: 300; font-variant-numeric: tabular-nums; }
+.salvia-number small { font-size: 14px; color: var(--c-muted); }
+.salvia-habits { grid-column: 1 / -1; margin-top: 12px; }
+.home-salvia .salvia-habit-list { padding: 0; overflow: hidden; }
+.salvia-notice { margin: 16px 0; padding: 16px; border: 1px solid var(--c-border); background: var(--c-surface); border-radius: 16px; font-size: 14px; line-height: 1.6; }
+.salvia-footer { border-top: 1px solid var(--c-border); margin-top: 32px; padding-top: 24px; color: var(--c-muted); font-size: 12px; }
+.salvia-stats { display: none; }
+@media (hover: hover) {
+  .home-salvia .salvia-card:hover { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); box-shadow: 8px 14px 30px color-mix(in srgb, var(--c-text) 8%, transparent); }
+  .salvia-primary:hover { filter: brightness(1.07); }
+}
+@media (max-width: 767px) {
+  .salvia-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .home-salvia .salvia-card { padding: 24px; border-radius: 24px; }
+  .salvia-welcome { padding-top: 32px; }
+  .salvia-priority { min-height: 310px; }
+  .home-salvia-topbar > span { display: none; }
+  .home-salvia-topbar { justify-content: flex-end; }
+  .salvia-footer { flex-wrap: wrap; }
+  .salvia-desktop { display: none; }
+  .salvia-stats { display: inline-flex; min-height: 44px; align-items: center; color: var(--c-link); font-size: 13px; }
+  .salvia-orbit { width: 65px; height: 65px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-salvia .salvia-card { transition: none; }
+}

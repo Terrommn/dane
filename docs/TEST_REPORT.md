@@ -116,3 +116,44 @@ Comando: `pnpm verify` → tabla de pasos con código de salida (logs en `.data/
 - Sin cambios de API ni de backend; no se repiten pruebas Rust para este cambio de interfaz.
 
 - Suite E2E completa tras el cambio: 24 pruebas correctas (móvil y escritorio), incluyendo actualización PWA, rutina y recorrido de pantallas.
+
+## Prototipo Salvia — 08/12/2026
+
+Biome, TypeScript y build web correctos. Comprobación manual en el navegador colaborativo: variante clara/oscura, casilla de rutina, estado de enfoque y ajustes de ejemplo que ocultan objetivo y muestran peso. Sin desbordamiento horizontal a 390 px; distribución de una columna en móvil. Se comprobó la presencia de la regla CSS de movimiento reducido. Datos ficticios sin sesión ni API; no se agregan pruebas automatizadas para este prototipo descartable ni se publica.
+
+
+### Interacciones líquidas de Salvia
+Biome, TypeScript y build correctos. Navegador: tres círculos junto a la marca, diálogo modal con desenfoque y foco en cerrar, Escape cierra, selección Agenda desplaza el indicador con transición CSS de 0.09 s, botón de plegado funcional. La refracción óptica y los FPS no se validan: se trata de una aproximación CSS sin nueva dependencia.
+
+## Superficie líquida compartida — 08/12/2026
+
+- TypeScript, Biome y build correctos. Pruebas web: 152 correctas y 1 omitida de contrato externo.
+- Tres pruebas del campo de ondas: propagación fuera del impulso, amortiguación hasta reposo y contorno estable sin valores no finitos.
+- Navegador colaborativo, recarga completa del prototipo: ondas visibles en el canvas del botón de configuración; panel modal con 3006 píxeles iluminados durante el impulso y 0 al reposar. El título permanece intacto; foco inicial en Cerrar configuración.
+- Se mantiene la salida a superficie estática con movimiento reducido. No se verifica refracción del DOM, FPS ni rendimiento en dispositivos reales. No se ejecuta E2E completo: solo cambia el prototipo local y una capa decorativa aún no usada en producción.
+
+## Iteración de vidrio elástico — 08/12/2026
+
+La exploración de ondas anterior se descartó; su simulador y las tres pruebas específicas se retiraron junto con ese enfoque. La versión actual no monta canvas. Solo Mi configuración activa la membrana.
+
+Validación: Biome, TypeScript y compilación correctos. Navegador: exactamente un control elástico y cero canvas; el panel termina alineado al borde derecho del botón con 12 px de separación y dentro de la ventana; foco inicial en cerrar. Escape completa la animación de cierre y devuelve el foco a Mi configuración. Desplazamiento acotado a 2 px horizontal y 1.3 px vertical, sin transformar el texto. No se añaden pruebas automatizadas para esta iteración descartable ni se publica. Falta valoración subjetiva de movimiento y pruebas físicas en móvil.
+
+
+## Sidebar y logo suave — 08/12/2026
+
+Biome, TypeScript y build correctos. Navegador: 7 controles elásticos, ningún canvas; el contorno del logo se deforma ~3.187 unidades cerca del cursor mientras el punto opuesto conserva su posición (0 de desplazamiento) y el SVG mantiene `transform: none`. Al plegar, la marca permanece visible a 51 px y el nombre se oculta. Sin desbordamiento horizontal en la ventana inspeccionada. Prototipo descartable; no se agregan pruebas automatizadas ni se publica.
+
+## Waterline en Salvia — 08/12/2026
+
+- Biome, TypeScript y build correctos. Pruebas unitarias web: 149 correctas, 1 omitida de contrato externo.
+- Navegador: contexto WebGL activo y `getError()=0`; selección de Notas; modo compacto; flecha abajo desde Agenda selecciona/enfoca Objetivos.
+- Iconos de cerrar configuración y plegar: diferencia entre centros X/Y igual a 0 px. Apertura observada: 440 ms. Ningún control elástico montado.
+- Pérdida de contexto simulada mediante evento: activa gota CSS, conserva selección y navegación. No se mide refracción óptica, FPS ni consumo GPU; pendiente prueba en dispositivos reales. Cambia solo el prototipo local; no se vuelve a correr E2E de producción ni se publica.
+
+
+## Integración Salvia con datos reales — 08/12/2026
+
+- Verificación integrada: Rust (formato, Clippy y pruebas), contrato OpenAPI, Biome, TypeScript, compilación y restauración de respaldo correctos. Pruebas web: 154 correctas y 1 omitida de contrato externo.
+- Se añadieron pruebas de Inicio con datos reales, aislamiento de preferencias, edición de visibilidad, navegación, tema y safe areas de Telegram y lectura de la rutina desde otro navegador de la misma cuenta.
+- El posicionamiento del diálogo utiliza medidas de layout, independientes de la escala animada de apertura.
+- La primera suite E2E tuvo cinco fallos; se repitió la validación. Resultado final: 28 E2E correctos en móvil y escritorio (1.9 min), sobre el build final. Se revisó también la captura de Ajustes en escritorio. No se midieron FPS ni se probó en dispositivos físicos. Sin publicación.

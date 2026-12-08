@@ -121,3 +121,8 @@ dispositivos reales queda `blocked_external` con el paso exacto en `USER_SETUP.m
 
 ### Rutina personal de la mañana
 `GET/PUT /api/v1/morning-routine` administra una lista ordenada por usuario, con versión optimista (0 = todavía sin configurar). `POST /morning-routine/templates/{key}` acepta `blank`, `minimal` o `quantities` y crea hábitos propios y rutina en una transacción; solo se aplica a cuentas sin rutina. Reintentos no duplican hábitos. La vista `/checkins/{date}/view` incluye la configuración para que el snapshot offline conserve la misma mañana. Se reutilizan entradas y frecuencias de hábitos; no hay un registro paralelo. Los controles value/counter exigen cantidad en ambos endpoints de entrada y excluyen las marcas automáticas sin cantidad.
+
+### Dashboard Salvia
+Inicio consulta DayView y Dashboard existentes, con refresco visible cada minuto y al recuperar foco. Las configuraciones y registros se comparten por identidad de cuenta entre web y Mini App; no existe un estado de hábitos duplicado en el dashboard. Las cantidades se editan en Mi día, que conserva validación y cola offline. Las mutaciones simples exponen fallos/conflictos y se evitan si hay cambios pendientes.
+
+La presentación se divide en tokens globales, shell de navegación, tarjetas de Inicio y diálogo de preferencias reales. La selección del sidebar usa CSS y geometría del enlace activo; el logo usa SVG y reduce-motion. El prototipo y el shader experimental se retiraron al adoptar la composición validada. No se crean proveedores, servicios, dependencias ni tablas nuevos.

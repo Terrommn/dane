@@ -5,6 +5,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { GROUP_LABEL, MORE_NAV, type NavGroup, type NavItem, SIDEBAR_GROUPS, visibleItems } from "../app/nav";
+import { SoftLogo } from "../components/liquid/SoftLogo";
+import { PersonalSettingsButton } from "../features/settings/PersonalSettingsButton";
+import "./salvia-shell.css";
 import { LoadingState } from "../components/ui/States";
 import { useToast } from "../components/ui/Toast";
 import { useAuth } from "../features/auth/AuthProvider";
@@ -140,7 +143,7 @@ function writePref(key: string, value: unknown) {
 
 function sidebarLink(rail: boolean) {
   return ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-3 rounded-xl text-sm no-underline transition-colors ${rail ? "size-11 justify-center" : "px-3 py-2"} ${isActive ? "bg-sb-active font-medium text-sb-active-fg" : "text-sb-fg hover:bg-sb-hover"}`;
+    `salvia-nav-link ${rail ? "is-rail" : ""} ${isActive ? "is-active" : ""}`;
 }
 
 /**
@@ -168,10 +171,10 @@ function SidebarGroup({
     <ul id={id} className={rail ? "flex flex-col items-center gap-1" : "mt-0.5 space-y-0.5"}>
       {items.map((i) => (
         <li key={i.to}>
-          <NavLink
+          <Link
             to={i.to}
-            end
-            className={link}
+            className={link({ isActive: matches(loc.pathname, i.to, items) })}
+            aria-current={matches(loc.pathname, i.to, items) ? "page" : undefined}
             title={rail ? `${GROUP_LABEL[group]} · ${i.label}` : i.hint}
             aria-label={rail ? i.label : undefined}
           >
@@ -179,7 +182,7 @@ function SidebarGroup({
               <ItemIcon item={i} />
             </span>
             {!rail && <span className="truncate">{i.label}</span>}
-          </NavLink>
+          </Link>
         </li>
       ))}
     </ul>
@@ -216,6 +219,8 @@ function Sidebar({
   onRail: (rail: boolean) => void;
 }) {
   const loc = useLocation();
+  const navRef = useRef<HTMLElement>(null);
+  const [bubble, setBubble] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
   const [closed, setClosed] = useState<NavGroup[]>(() => readPref(SB_CLOSED_KEY, DEFAULT_CLOSED));
   const groups = SIDEBAR_GROUPS.map((g) => ({ group: g, list: items.filter((i) => i.group === g) })).filter(
     (g) => g.list.length > 0,
@@ -231,6 +236,36 @@ function Sidebar({
     }
   }, [activeGroup, closed]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: medir la selección tras cambios de ruta o geometría del menú
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const active = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (!active) {
+        setBubble(null);
+        return;
+      }
+      const root = nav.getBoundingClientRect(),
+        item = active.getBoundingClientRect();
+      setBubble({
+        x: item.left - root.left + nav.scrollLeft,
+        y: item.top - root.top + nav.scrollTop,
+        width: item.width,
+        height: item.height,
+      });
+    };
+    const frame = requestAnimationFrame(measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [rail, closed, loc.pathname]);
+
   const toggle = (g: NavGroup) => {
     const next = closed.includes(g) ? closed.filter((x) => x !== g) : [...closed, g];
     setClosed(next);
@@ -239,31 +274,47 @@ function Sidebar({
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-sb-line bg-sb transition-[width] duration-200 md:flex ${rail ? "w-[72px]" : "w-64"}`}
+      className={`salvia-sidebar fixed inset-y-0 left-0 z-30 hidden flex-col md:flex ${rail ? "is-rail w-[80px]" : "w-64"}`}
       style={{ paddingTop: "var(--safe-top)", paddingLeft: "var(--safe-left)" }}
     >
-      <div
-        className={`flex h-[68px] shrink-0 items-center ${rail ? "justify-center" : "justify-between px-5"}`}
-      >
-        {!rail && (
-          <Link to="/" className="text-[22px] font-semibold tracking-tight text-fg no-underline">
-            Dane<span className="text-accent">.</span>
-          </Link>
-        )}
+      <div className={`salvia-sidebar-heading ${rail ? "is-rail" : ""}`}>
+        <Link
+          to="/"
+          className="salvia-brand"
+          aria-label="Dane · Inicio"
+          title={rail ? "Dane · Inicio" : undefined}
+        >
+          <span className="salvia-logo">
+            <SoftLogo />
+          </span>
+          {!rail && <span>Dane</span>}
+        </Link>
         <button
           type="button"
           onClick={() => onRail(!rail)}
           aria-label={rail ? "Expandir barra lateral" : "Contraer barra lateral"}
           title={rail ? "Expandir barra lateral" : "Contraer barra lateral"}
-          className="grid size-9 cursor-pointer place-items-center rounded-lg text-sb-muted hover:bg-sb-hover hover:text-sb-fg"
+          className="salvia-rail-toggle"
         >
           <NavIcon name="panel" className="size-[18px]" />
         </button>
       </div>
       <nav
+        ref={navRef}
         aria-label="Navegación principal"
-        className={`flex-1 overflow-y-auto pb-6 ${rail ? "px-2" : "px-3"}`}
+        className={`salvia-sidebar-nav flex-1 overflow-y-auto pb-6 ${rail ? "px-3" : "px-4"}`}
       >
+        {bubble && (
+          <span
+            aria-hidden="true"
+            className="salvia-selection-bubble"
+            style={{
+              width: bubble.width,
+              height: bubble.height,
+              transform: `translate(${bubble.x}px,${bubble.y}px)`,
+            }}
+          />
+        )}
         <ul className={rail ? "flex flex-col items-center gap-2" : "space-y-3"}>
           <li className={rail ? "" : "pb-1"}>
             <NavLink
@@ -374,7 +425,7 @@ function ProfileMenu() {
         aria-controls={id}
         aria-label="Perfil y ajustes"
         onClick={() => setOpen((o) => !o)}
-        className="grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-linear-to-br from-[#5b4636] to-[#2a211c] text-[13px] font-semibold text-fg"
+        className="grid size-10 cursor-pointer place-items-center rounded-full border border-line salvia-avatar text-[13px] font-semibold text-fg"
       >
         {name ? initials(name) : <NavIcon name="/personas" className="size-4" />}
       </button>
@@ -405,10 +456,13 @@ function ProfileMenu() {
 /** Encabezado de escritorio: solo acciones rápidas. La navegación vive en la barra lateral. */
 function TopBar() {
   const iconBtn =
-    "grid size-10 place-items-center rounded-full border border-line text-muted no-underline hover:text-fg";
+    "salvia-action grid size-10 place-items-center rounded-full border border-line text-muted no-underline hover:text-fg";
   return (
-    <header className="sticky top-0 z-20 hidden border-b border-line/60 bg-bg/80 backdrop-blur-md md:block">
+    <header className="salvia-topbar sticky top-0 z-20 hidden md:block">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-end gap-2 px-6">
+        <div className="mr-auto">
+          <PersonalSettingsButton />
+        </div>
         <SyncIndicator />
         <Link to="/buscar" aria-label="Buscar" title="Buscar" className={iconBtn}>
           <NavIcon name="/buscar" />
@@ -438,8 +492,12 @@ function BottomNav() {
   return (
     <nav
       aria-label="Navegación inferior"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur md:hidden"
-      style={{ paddingBottom: "var(--safe-bottom)" }}
+      className="salvia-bottomnav fixed inset-x-0 bottom-0 z-40 md:hidden"
+      style={{
+        paddingBottom: "var(--safe-bottom)",
+        paddingLeft: "var(--safe-left)",
+        paddingRight: "var(--safe-right)",
+      }}
     >
       <ul className="mx-auto grid max-w-sm grid-cols-3 items-center">
         <li>
@@ -477,7 +535,7 @@ export function AppShell() {
   const name = me?.user.display_name?.trim() || undefined;
   const loc = useLocation();
   const guided = loc.pathname === "/hoy" && new URLSearchParams(loc.search).has("guiado");
-  const [rail, setRail] = useState(() => readPref(SB_RAIL_KEY, false));
+  const [rail, setRail] = useState(() => readPref(SB_RAIL_KEY, true));
   const onRail = (next: boolean) => {
     setRail(next);
     writePref(SB_RAIL_KEY, next);
@@ -489,7 +547,7 @@ export function AppShell() {
 
   return (
     <div
-      className="min-h-screen"
+      className="salvia-shell min-h-screen"
       style={{
         paddingTop: "var(--safe-top)",
         paddingLeft: "var(--safe-left)",
@@ -502,21 +560,24 @@ export function AppShell() {
       <Sidebar items={items} rail={rail} onRail={onRail} />
       {/* Columna de contenido: se desplaza a la derecha lo que mida la barra lateral (solo en escritorio). El aviso de
           demo va aquí dentro para no tapar la parte superior de la barra lateral, que es fija. */}
-      <div className={`transition-[padding] duration-200 ${rail ? "md:pl-[72px]" : "md:pl-64"}`}>
+      <div className={`transition-[padding] duration-200 ${rail ? "md:pl-[80px]" : "md:pl-64"}`}>
         <DemoBanner />
         <TopBar />
         {/* Encabezado móvil: marca + perfil. Dentro de Telegram sobra (Telegram ya muestra el nombre del bot). */}
         {!isTelegram && (
           <header className="flex items-center justify-between gap-2 px-4 pt-4 md:hidden">
-            <Link to="/" className="text-xl font-semibold tracking-tight text-fg no-underline">
-              Dane<span className="text-accent">.</span>
+            <Link to="/" className="salvia-brand">
+              <span className="salvia-logo">
+                <SoftLogo />
+              </span>
+              <span>Dane</span>
             </Link>
             <div className="flex items-center gap-2">
               <SyncIndicator />
               <Link
                 to="/ajustes"
                 aria-label="Perfil y ajustes"
-                className="grid size-9 place-items-center rounded-full border border-line bg-linear-to-br from-[#5b4636] to-[#2a211c] text-xs font-semibold text-fg no-underline"
+                className="grid size-9 place-items-center rounded-full border border-line salvia-avatar text-xs font-semibold text-fg no-underline"
               >
                 {name ? initials(name) : <NavIcon name="/personas" className="size-4" />}
               </Link>

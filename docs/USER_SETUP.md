@@ -151,3 +151,11 @@ Si aparece **Hay una nueva versión disponible**, pulsa **Actualizar**. Verás *
 ## Elegir qué ver en Inicio
 
 Abre Inicio → **Mi configuración** → **Mi inicio**. Desmarca lo que no uses y pulsa **Guardar mi inicio**. Vuelve a Inicio para verlo. Para recuperar una sección, actívala desde el mismo botón. Estos cambios pertenecen a tu cuenta, se mantienen al recargar y en otros dispositivos; no cambian la configuración de otra persona. Puedes configurar módulos, rutina y recordatorios en esta misma página.
+
+## Usar Inicio Salvia
+
+La app instalada abre **Inicio**. Allí ves lo importante de hoy, agenda, rutina, objetivos y peso de tu cuenta. **Mi mañana** refleja los hábitos seleccionados en **Configurar mi mañana**, sus cantidades y lo que ya registraste. Usa **Abrir mi mañana** para completar acciones o corregir cantidades con el mismo formulario del teléfono. Guardar un registro en móvil o en Telegram lo deja disponible en la web; si ya tenías Inicio abierto, se refresca al recuperar foco o en el siguiente refresco visible (hasta un minuto). Un borrador pendiente sigue señalado hasta sincronizarlo.
+
+En escritorio, **Mi configuración** abre las secciones visibles de tu cuenta. Guarda con **Guardar mi inicio**; el mismo ajuste se aplica en tus dispositivos. **Ver todos los ajustes** abre región, módulos, recordatorios, metas e integraciones. En móvil puedes abrir los mismos ajustes desde Inicio. Tu nombre identifica tu cuenta; no hay que activar una configuración personal predefinida.
+
+El icono de panel pliega el sidebar sin perder accesos. La selección acompaña el enlace activo. El logo gira suavemente; activa «reducir movimiento» en el sistema si prefieres verlo estático. El tema oscuro respeta el esquema del sistema o el de Telegram en la Mini App.
