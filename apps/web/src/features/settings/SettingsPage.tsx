@@ -7,6 +7,7 @@ import { LogoutControls } from "../auth/LogoutControls";
 import { AreasEditor } from "../projects/AreasEditor";
 import {
   GoalsSection,
+  HomeSection,
   ModulesSection,
   RegionSection,
   RemindersSection,
@@ -25,13 +26,14 @@ export function SettingsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Ajustes"
+        title="Mi configuración"
         subtitle={me?.user.display_name ? `Cuenta de ${me.user.display_name}` : undefined}
         actions={<Link to="/onboarding">Asistente de configuración</Link>}
       />
       <QueryState query={settings} loadingRows={4}>
         {(s) => (
           <div className="grid gap-4 lg:grid-cols-2">
+            <HomeSection key={`h${s.version}`} settings={s} save={save} saving={saving} />
             <RegionSection key={`r${s.version}`} settings={s} save={save} saving={saving} />
             <ModulesSection key={`m${s.version}`} settings={s} save={save} saving={saving} />
             <RemindersSection key={`n${s.version}`} settings={s} save={save} saving={saving} />

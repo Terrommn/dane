@@ -104,3 +104,7 @@ X1, X2, X4 y X9 (vía Railway) ya están verificadas; X3 no aplica en Railway (p
 
 ## Corrección de actualización PWA
 - Implementado localmente: Actualizar espera la activación real, funciona en la primera sesión sin controlador, muestra progreso y permite reintentar errores. Después conserva la versión en espera. Regresión con workers reales y borradores. Publicación pendiente.
+
+## Inicio por cuenta (08/12/2026)
+
+- Implementado: acceso «Mi configuración» y selección de secciones de Inicio persistida por cuenta. No se crean perfiles compartidos ni se fijan nombres personales en código.

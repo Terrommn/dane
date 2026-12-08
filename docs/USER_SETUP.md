@@ -147,3 +147,7 @@ En **Mi mañana**, marca las acciones realizadas; un dato configurado como oblig
 
 ## Actualizar Dane
 Si aparece **Hay una nueva versión disponible**, pulsa **Actualizar**. Verás **Actualizando…** mientras se activa y la app se recargará conservando el borrador del dispositivo. **Después** oculta el aviso sin solicitar activación ni recargar la página. Si tarda demasiado o aparece un error, puedes reintentar; no necesitas borrar los datos del navegador.
+
+## Elegir qué ver en Inicio
+
+Abre Inicio → **Mi configuración** → **Mi inicio**. Desmarca lo que no uses y pulsa **Guardar mi inicio**. Vuelve a Inicio para verlo. Para recuperar una sección, actívala desde el mismo botón. Estos cambios pertenecen a tu cuenta, se mantienen al recargar y en otros dispositivos; no cambian la configuración de otra persona. Puedes configurar módulos, rutina y recordatorios en esta misma página.

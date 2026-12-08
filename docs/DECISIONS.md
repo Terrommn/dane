@@ -47,3 +47,7 @@ Formato: ID · decisión · motivo · alternativas · estado. Se revisan al rean
 | D-040 | Una rutina matinal por cuenta con plantillas copiadas una sola vez, hábitos existentes y controles configurables; sin selector de modos | Respeta configuraciones independientes, reutiliza historial/colas y evita personalizar el producto para una persona | Perfiles compartidos, hábitos nuevos en un registro paralelo o modos dentro de una cuenta | aceptada |
 
 | D-041 | Recargar la PWA después de observar `activated` en el worker confirmado por el usuario, sin depender de `controlling/isUpdate` | La primera sesión puede carecer de controlador: el helper activaba el worker pero no recargaba. Se conserva el borrador y se informa de fallos de activación | Recarga inmediata antes de activar o depender solo del evento de control | aceptada |
+
+## D042 — Visibilidad de Inicio por cuenta (08/12/2026)
+
+Se guardan claves booleanas `home_*` en el objeto existente `UserSettings.modules`, que ya admite preferencias de visibilidad por cuenta y control de versión. Se conserva el resto de claves en cada guardado. Las claves ausentes equivalen a visible para mantener el comportamiento actual. Se evita introducir plantillas con nombres personales o cambiar cuentas; cada persona modifica su propio inicio. Ocultar no elimina datos ni deshabilita recordatorios.

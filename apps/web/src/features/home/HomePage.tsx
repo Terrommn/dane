@@ -12,6 +12,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { useDashboard } from "../dashboard/DashboardPage";
 import { asProgress, describeProgress } from "../goals/goalsApi";
 import { asToday, useHabitMutations } from "../habits/habitsApi";
+import { type HomeSection, homeVisible } from "../settings/homePreferences";
 import { formatNumber } from "../today/numbers";
 import { useDayView } from "../today/TodayPage";
 import { Blueprint } from "./Blueprint";
@@ -102,16 +103,26 @@ export function HomePage() {
 
   return (
     <>
-      <Blueprint />
+      {homeVisible(me?.settings.modules, "home_background") && <Blueprint />}
       <div className="relative z-10 space-y-8 md:pt-10">
+        <Link
+          to="/ajustes#mi-inicio"
+          className="inline-flex rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold"
+        >
+          Mi configuración
+        </Link>
         <div className="max-w-xl">
           <p className="font-serif text-[15px] text-muted first-letter:uppercase">{formatLongDate(today)}</p>
           <h1 className="mt-2 font-serif text-[34px] font-normal leading-[1.05] tracking-tight md:text-[56px]">
             {greeting(hour)}
             {first ? `, ${first}` : ""}
           </h1>
-          {dash.data && day.data && <Brief d={dash.data} view={day.data} today={today} tz={tz} />}
-          {day.data && <CheckinCta view={day.data} today={today} hour={hour} />}
+          {homeVisible(me?.settings.modules, "home_brief") && dash.data && day.data && (
+            <Brief d={dash.data} view={day.data} today={today} tz={tz} />
+          )}
+          {homeVisible(me?.settings.modules, "home_checkin") && day.data && (
+            <CheckinCta view={day.data} today={today} hour={hour} />
+          )}
         </div>
 
         {(dash.isPending || day.isPending) && <LoadingState rows={4} label="Preparando tu día…" />}
@@ -170,6 +181,8 @@ function CheckinCta({ view, today, hour }: { view: DayView; today: string; hour:
 }
 
 function Body({ d, view, today }: { d: Dashboard; view: DayView; today: string }) {
+  const { me } = useAuth();
+  const visible = (key: HomeSection) => homeVisible(me?.settings.modules, key);
   const habits = todaysHabits(view);
   const required = habits.filter((h) => asToday(h.progress).required_today);
   const doneReq = required.filter((h) => h.entry?.status === "done").length;
@@ -178,26 +191,34 @@ function Body({ d, view, today }: { d: Dashboard; view: DayView; today: string }
     <div className="space-y-8">
       {/* En el teléfono solo va el objetivo del mes; las otras tres lecturas son de escritorio. */}
       <div className="grid max-w-[860px] gap-3 md:grid-cols-4">
-        <GoalGauge d={d} />
-        <Panel
-          title="Hábitos de hoy"
-          sub={required.length ? `${doneReq} de ${required.length} exigibles` : "Nada exigible hoy"}
-          desktop
-        >
-          <Ring done={doneReq} total={required.length} />
-        </Panel>
-        <Panel title="Racha" sub="Días seguidos con registro" desktop>
-          <p className="mt-5 text-center text-[44px] font-light leading-none tabular-nums">{streak}</p>
-          <p className="mt-1.5 text-center text-xs text-muted">{streak === 1 ? "día" : "días"}</p>
-        </Panel>
-        <WeightCard w={d.weight} />
+        {visible("home_goal") && <GoalGauge d={d} />}
+        {visible("home_habits") && (
+          <Panel
+            title="Hábitos de hoy"
+            sub={required.length ? `${doneReq} de ${required.length} exigibles` : "Nada exigible hoy"}
+            desktop
+          >
+            <Ring done={doneReq} total={required.length} />
+          </Panel>
+        )}
+        {visible("home_streak") && (
+          <Panel title="Racha" sub="Días seguidos con registro" desktop>
+            <p className="mt-5 text-center text-[44px] font-light leading-none tabular-nums">{streak}</p>
+            <p className="mt-1.5 text-center text-xs text-muted">{streak === 1 ? "día" : "días"}</p>
+          </Panel>
+        )}
+        {visible("home_weight") && <WeightCard w={d.weight} />}
       </div>
-      <div className="max-w-[760px] md:order-none">
-        <TodayGoals habits={habits} today={today} />
-      </div>
-      <Link to="/dashboard" className="inline-block text-sm text-muted md:hidden">
-        Ver estadísticas completas →
-      </Link>
+      {visible("home_today") && (
+        <div className="max-w-[760px] md:order-none">
+          <TodayGoals habits={habits} today={today} />
+        </div>
+      )}
+      {visible("home_stats") && (
+        <Link to="/dashboard" className="inline-block text-sm text-muted md:hidden">
+          Ver estadísticas completas →
+        </Link>
+      )}
       {/* Aire al final: la página siempre se puede desplazar y el fondo de planos se luce al bajar. */}
       <div aria-hidden className="hidden h-[45vh] md:block" />
     </div>

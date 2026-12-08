@@ -7,6 +7,7 @@ import { useToast } from "../../components/ui/Toast";
 import { errorMessage } from "../../lib/errors";
 import { fromTimeInput, toTimeInput } from "../../lib/format";
 import { useAuth } from "../auth/AuthProvider";
+import { HOME_SECTIONS, homeVisible } from "./homePreferences";
 import { MODULES, type Settings, type SettingsPatch, timeZones, WEEKDAYS } from "./settingsApi";
 
 export interface SectionProps {
@@ -444,5 +445,41 @@ export function TelegramStatusCard() {
         </div>
       )}
     </Card>
+  );
+}
+
+export function HomeSection({ settings, save, saving }: SectionProps) {
+  const [mods, setMods] = useState((settings.modules ?? {}) as Record<string, boolean>);
+  const submit = useSubmit(save);
+  return (
+    <div id="mi-inicio" className="scroll-mt-6 lg:col-span-2">
+      <Card title="Mi inicio">
+        <p className="mb-4 text-sm text-muted">
+          Elige qué quieres ver en tu dashboard. Solo cambia tu cuenta y se sincroniza entre tus dispositivos.
+          Ocultar una sección no borra sus registros. Puedes volver a activarla aquí.
+        </p>
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void submit({ modules: mods as never });
+          }}
+        >
+          <div className="grid gap-3 sm:grid-cols-2">
+            {HOME_SECTIONS.map(({ key, label }) => (
+              <CheckboxField
+                key={key}
+                label={label}
+                checked={homeVisible(mods, key)}
+                onChange={(e) => setMods({ ...mods, [key]: e.target.checked })}
+              />
+            ))}
+          </div>
+          <Button type="submit" loading={saving}>
+            Guardar mi inicio
+          </Button>
+        </form>
+      </Card>
+    </div>
   );
 }

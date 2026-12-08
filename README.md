@@ -74,3 +74,7 @@ En **Hoy → Configurar rutina** (`/rutina`) cada cuenta elige una plantilla ini
 
 ### Actualizaciones de la app
 Cuando hay una versión nueva, **Actualizar** espera su activación y recarga la pantalla conservando el borrador. También funciona si la app sigue abierta desde su primera carga. **Después** oculta el aviso sin solicitar activación ni recarga. Durante la actualización se muestra progreso; ante un fallo se muestra un error y se permite reintentar.
+
+## Inicio personalizable
+
+El botón «Mi configuración» de Inicio abre los ajustes de tu cuenta. En «Mi inicio» puedes ocultar o mostrar el resumen, check-in, objetivo del mes, indicadores de hábitos, racha, peso, lista de objetivos, enlace a estadísticas y fondo animado. Las preferencias se guardan en tu cuenta y se comparten entre dispositivos; no borran registros ni afectan a otras cuentas. Las tarjetas exclusivas de escritorio mantienen ese comportamiento.

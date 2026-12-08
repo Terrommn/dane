@@ -89,3 +89,7 @@ const q = useSyncQueue();  // items, pending, conflicts, errors, flush, resolve(
 
 ### Activación de actualizaciones PWA
 `layout/UpdatePrompt.tsx` activa el worker en espera y solo recarga al recibir su estado `activated`, mediante `activateWaitingWorker`. No depende de `controlling/isUpdate`: una página abierta desde su primera carga puede no tener controlador y aun así recibir una versión en espera. La recarga de la librería se delega a la acción explícita; no se recarga automáticamente desde otra pestaña. La espera tiene límite, estado de progreso y error recuperable.
+
+## Configuración de Inicio
+
+`HomePage` ofrece «Mi configuración» → `/ajustes#mi-inicio`. `HomeSection` guarda indicadores booleanos `home_*` dentro de `UserSettings.modules`, conservando las demás claves; `homePreferences.ts` define las opciones. Ausencia de una clave mantiene la sección visible. Se reutilizan la persistencia por cuenta y los conflictos de versión de ajustes, sin nueva API ni almacenamiento local. El acceso a configuración permanece disponible aunque se oculten todas las secciones.

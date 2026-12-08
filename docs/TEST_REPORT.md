@@ -107,3 +107,12 @@ Comando: `pnpm verify` → tabla de pasos con código de salida (logs en `.data/
 | Google, Gmail, ClickUp, Anthropic reales | requieren tus cuentas; probados con servidores HTTP simulados (wiremock) |
 | Compose / Caddy (VPS) | No probado. Las imágenes de producción sí se construyen en Railway (`Dockerfile.railway`, `Dockerfile.railway.bot`); CI corre `pnpm verify`, no construye imágenes |
 | WebKit/Firefox | Playwright 1.65 en macOS 13 solo con Chrome del sistema |
+
+## Inicio personalizable — 08/12/2026
+
+- TypeScript, Biome y compilación web: correctos.
+- Pruebas unitarias web: 149 correctas, 1 omitida (contrato externo).
+- E2E específico `home-settings.spec.ts`: 2 correctos, móvil y escritorio. Comprueba acceso desde Inicio, persistencia al recargar, aislamiento entre cuentas, restauración de secciones y ausencia de desbordamiento horizontal en ajustes.
+- Sin cambios de API ni de backend; no se repiten pruebas Rust para este cambio de interfaz.
+
+- Suite E2E completa tras el cambio: 24 pruebas correctas (móvil y escritorio), incluyendo actualización PWA, rutina y recorrido de pantallas.
