@@ -101,3 +101,6 @@ X1, X2, X4 y X9 (vía Railway) ya están verificadas; X3 no aplica en Railway (p
 ## Dane v2 — primera entrega de rutinas
 - Implementado: rutina por cuenta, plantillas iniciales independientes, orden editable, casilla/dato obligatorio/suma rápida, mañana en una pantalla y hora del mensaje. Validación de cantidades en API y protección de conflictos.
 - Pendiente: enlazar valores de hábitos a métricas específicas (p. ej. peso), botones con varias equivalencias, rutinas en otros momentos, recordatorios por hábito y plantillas personales exportables. La prueba de uso real de tres mañanas requiere validación posterior.
+
+## Corrección de actualización PWA
+- Implementado localmente: Actualizar espera la activación real, funciona en la primera sesión sin controlador, muestra progreso y permite reintentar errores. Después conserva la versión en espera. Regresión con workers reales y borradores. Publicación pendiente.

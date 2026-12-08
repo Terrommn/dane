@@ -86,3 +86,6 @@ const q = useSyncQueue();  // items, pending, conflicts, errors, flush, resolve(
 
 ### Rutina configurable
 `/rutina` permite elegir plantilla, seleccionar y ordenar hábitos, configurar casilla/dato obligatorio/contador y cambiar la hora del mensaje matinal. Está enlazada desde Hoy y Hábitos. `/hoy?guiado=manana` usa una sola lista móvil (`features/routines/MorningChecklist.tsx`) y el mismo borrador, cola y conflictos de Hoy. La noche conserva el flujo guiado. Los incrementos decimales se suman como milésimas enteras. Un guardado fallido mantiene al usuario en la pantalla.
+
+### Activación de actualizaciones PWA
+`layout/UpdatePrompt.tsx` activa el worker en espera y solo recarga al recibir su estado `activated`, mediante `activateWaitingWorker`. No depende de `controlling/isUpdate`: una página abierta desde su primera carga puede no tener controlador y aun así recibir una versión en espera. La recarga de la librería se delega a la acción explícita; no se recarga automáticamente desde otra pestaña. La espera tiene límite, estado de progreso y error recuperable.

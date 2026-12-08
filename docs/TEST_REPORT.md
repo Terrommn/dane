@@ -1,5 +1,10 @@
 # Reporte de pruebas
 
+## Botón Actualizar de la PWA — 07/12/2026
+Reproducción con worker real: `pnpm -C apps/web exec playwright test e2e/pwa-update.spec.ts --project=movil`. Antes del cambio, la primera sesión sin controlador mantenía la marca de página antigua después de pulsar Actualizar (1 fallo: se esperaba recarga). Una sesión ya controlada sí recargaba. La solución observa `activated` y recarga explícitamente, con límite de espera y error recuperable.
+
+Validación local: Biome, TypeScript y build aprobados; **149 pruebas unitarias aprobadas**, 1 omitida de contrato en vivo. Pruebas PWA reales cubren primera sesión, sesión controlada, conservación de borrador y Después sin recarga. Suite E2E completa: **22 pruebas aprobadas** en móvil y escritorio, incluidas 6 de actualización PWA con workers reales. No cambian API ni Rust; no se volvieron a ejecutar sus pruebas. Sin dependencias nuevas.
+
 ## Rutina configurable — 07/12/2026
 Verificación local de la primera entrega, con `pnpm verify` y bases de pruebas; no valida producción ni sustituye tres mañanas de uso real.
 

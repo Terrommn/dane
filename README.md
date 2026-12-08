@@ -71,3 +71,6 @@ Railway: servicios `server` (API + web), `bot` (polling) y `Postgres`, conectado
 
 ### Rutina personal de la mañana
 En **Hoy → Configurar rutina** (`/rutina`) cada cuenta elige una plantilla inicial (en blanco, mínima o con cantidades), ordena sus hábitos y decide cómo registrarlos: casilla, dato obligatorio o suma rápida. **Mi mañana** muestra una sola lista con la agenda; el botón del bot abre la misma pantalla. La hora de despertar programa el mensaje en la zona de la cuenta. Las plantillas se copian una sola vez y luego se editan independientemente.
+
+### Actualizaciones de la app
+Cuando hay una versión nueva, **Actualizar** espera su activación y recarga la pantalla conservando el borrador. También funciona si la app sigue abierta desde su primera carga. **Después** oculta el aviso sin solicitar activación ni recarga. Durante la actualización se muestra progreso; ante un fallo se muestra un error y se permite reintentar.
