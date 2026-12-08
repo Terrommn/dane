@@ -157,3 +157,7 @@ Biome, TypeScript y build correctos. Navegador: 7 controles elásticos, ningún 
 - Se añadieron pruebas de Inicio con datos reales, aislamiento de preferencias, edición de visibilidad, navegación, tema y safe areas de Telegram y lectura de la rutina desde otro navegador de la misma cuenta.
 - El posicionamiento del diálogo utiliza medidas de layout, independientes de la escala animada de apertura.
 - La primera suite E2E tuvo cinco fallos; se repitió la validación. Resultado final: 28 E2E correctos en móvil y escritorio (1.9 min), sobre el build final. Se revisó también la captura de Ajustes en escritorio. No se midieron FPS ni se probó en dispositivos físicos. Sin publicación.
+
+## Selector de apariencia — 08/12/2026
+
+TypeScript, Biome, compilación y diff correctos. Pruebas web: 156 correctas y 1 omitida. Se verifica persistencia del modo claro, prioridad sobre Telegram oscuro, cambio inmediato a oscuro y retorno al esquema del entorno. Cuatro E2E de Salvia correctos en móvil y escritorio, incluyendo cambio de tema desde Inicio y persistencia tras recarga. No se repite la suite E2E completa para este ajuste.

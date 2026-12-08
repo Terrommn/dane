@@ -11,6 +11,7 @@ import { useDashboard } from "../dashboard/DashboardPage";
 import { asProgress, describeProgress } from "../goals/goalsApi";
 import { asToday, useHabitMutations } from "../habits/habitsApi";
 import { type HomeSection, homeVisible } from "../settings/homePreferences";
+import { ThemeSelector } from "../settings/ThemeSelector";
 import { formatNumber } from "../today/numbers";
 import { useDayView } from "../today/TodayPage";
 import "./home-salvia.css";
@@ -114,9 +115,12 @@ export function HomePage() {
         <span>
           Mi espacio <span aria-hidden> / </span> Inicio
         </span>
-        <Link className="salvia-pill" to="/ajustes#mi-inicio">
-          Mi configuración
-        </Link>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <ThemeSelector compact />
+          <Link className="salvia-pill" to="/ajustes#mi-inicio">
+            Mi configuración
+          </Link>
+        </div>
       </header>
       <div className="salvia-welcome">
         <p className="salvia-eyebrow">{formatLongDate(today)}</p>

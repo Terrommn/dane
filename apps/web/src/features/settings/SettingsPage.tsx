@@ -14,6 +14,7 @@ import {
   TelegramStatusCard,
 } from "./sections";
 import { useSaveSettings, useSettings } from "./settingsApi";
+import { ThemeSelector } from "./ThemeSelector";
 
 export function SettingsPage() {
   const settings = useSettings();
@@ -30,6 +31,7 @@ export function SettingsPage() {
         subtitle={me?.user.display_name ? `Cuenta de ${me.user.display_name}` : undefined}
         actions={<Link to="/onboarding">Asistente de configuración</Link>}
       />
+      <ThemeSelector />
       <QueryState query={settings} loadingRows={4}>
         {(s) => (
           <div className="grid gap-4 lg:grid-cols-2">

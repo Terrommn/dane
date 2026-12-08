@@ -113,3 +113,6 @@ X1, X2, X4 y X9 (vía Railway) ya están verificadas; X3 no aplica en Railway (p
 - Implementado localmente: tema compartido claro/oscuro, Inicio con datos reales y estados de rutina, navegación completa plegable con selección móvil, logo animado y preferencias por cuenta en diálogo/página de ajustes. PWA abre Inicio; Mini App conserva tema y safe areas.
 - Retirados prototipo con datos ficticios y shader experimental.
 - Verificado: Rust, contrato, tipos, lint, build, 154 pruebas web (1 omitida) y 28 E2E correctos. Pendiente: valoración visual en dispositivos físicos y confirmación de commit/publicación.
+
+## Selector de apariencia
+Implementado localmente: Claro, Oscuro y Sistema / Telegram en Inicio y ajustes completos y rápidos, con persistencia por dispositivo y prioridad manual sobre Telegram. Verificado con tipos, lint, build, 156 pruebas web y 4 E2E de Salvia.

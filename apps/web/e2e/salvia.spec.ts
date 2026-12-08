@@ -7,6 +7,13 @@ test("Salvia: configuración real y navegación sin datos de demostración", asy
   await expect(page.locator(".home-salvia")).toBeVisible();
   await expect(page.getByText("Dale forma a esa idea.", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Capturar una idea/ })).toHaveAttribute("href", "/captura/nueva");
+  await page.getByRole("combobox", { name: "Apariencia" }).selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(page.getByRole("combobox", { name: "Apariencia" })).toHaveValue("light");
+  await page.getByRole("combobox", { name: "Apariencia" }).selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("combobox", { name: "Apariencia" }).selectOption("system");
   await expectNoHorizontalOverflow(page, "/");
   if (info.project.name === "escritorio") {
     await page.getByRole("button", { name: "Mi configuración", exact: true }).click();

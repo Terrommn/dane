@@ -83,3 +83,7 @@ El botón «Mi configuración» de Inicio abre los ajustes de tu cuenta. En «Mi
 El dashboard muestra prioridad y agenda del día, tu rutina con cantidades y estados reales, objetivos y peso. **Mi configuración** permite elegir qué ver por cuenta, con controles separados para agenda, prioridad y rutina. Los registros guardados en web, móvil y Telegram se consultan desde la misma cuenta; Inicio se refresca al recuperar foco y cada minuto mientras está visible y conectado.
 
 El diseño mate Salvia claro/oscuro se comparte con las demás páginas y la Mini App de Telegram. El sidebar conserva todos los módulos, puede plegarse y muestra una selección que se desplaza entre enlaces. El logo de tres círculos gira suavemente y respeta movimiento reducido. La PWA abre en Inicio.
+
+La apariencia se cambia desde «Mi configuración»: Claro, Oscuro o Sistema / Telegram. Se aplica inmediatamente y se guarda en este dispositivo.
+
+El selector de apariencia también está visible directamente en la cabecera de Inicio, tanto en móvil como en escritorio.

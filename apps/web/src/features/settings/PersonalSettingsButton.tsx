@@ -8,6 +8,7 @@ import { errorMessage } from "../../lib/errors";
 import { useAuth } from "../auth/AuthProvider";
 import { HOME_SECTIONS, homeVisible } from "./homePreferences";
 import { type Settings, type SettingsPatch, useSaveSettings, useSettings } from "./settingsApi";
+import { ThemeSelector } from "./ThemeSelector";
 import "./personal-settings.css";
 
 export function PersonalSettingsButton() {
@@ -116,6 +117,7 @@ export function PersonalSettingsButton() {
               {me?.user.display_name ? `Cuenta de ${me.user.display_name}. ` : ""}Estos ajustes solo cambian
               tu cuenta y se comparten entre tus dispositivos.
             </p>
+            <ThemeSelector />
             <QueryState query={settings} loadingRows={3}>
               {(s) => (
                 <Preferences

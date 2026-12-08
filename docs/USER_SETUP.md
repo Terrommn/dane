@@ -159,3 +159,8 @@ La app instalada abre **Inicio**. Allí ves lo importante de hoy, agenda, rutina
 En escritorio, **Mi configuración** abre las secciones visibles de tu cuenta. Guarda con **Guardar mi inicio**; el mismo ajuste se aplica en tus dispositivos. **Ver todos los ajustes** abre región, módulos, recordatorios, metas e integraciones. En móvil puedes abrir los mismos ajustes desde Inicio. Tu nombre identifica tu cuenta; no hay que activar una configuración personal predefinida.
 
 El icono de panel pliega el sidebar sin perder accesos. La selección acompaña el enlace activo. El logo gira suavemente; activa «reducir movimiento» en el sistema si prefieres verlo estático. El tema oscuro respeta el esquema del sistema o el de Telegram en la Mini App.
+
+### Elegir tema
+Abre «Mi configuración» y cambia Apariencia a Claro, Oscuro o Sistema / Telegram. El cambio es inmediato, no requiere guardar el formulario de Inicio y se recuerda en el dispositivo actual.
+
+El selector de apariencia también está visible directamente en la cabecera de Inicio, tanto en móvil como en escritorio.

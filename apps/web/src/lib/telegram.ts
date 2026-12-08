@@ -1,3 +1,4 @@
+import { applyTheme } from "./theme";
 // Adaptador de Telegram Mini App. Solo se activa con contexto válido (initData no vacío); en navegador/PWA no hace nada.
 // El script oficial se carga bajo demanda únicamente si la URL trae parámetros de lanzamiento de Telegram.
 
@@ -169,7 +170,8 @@ export function applyTelegramTheme(wa: TgWebApp, root: HTMLElement = document.do
     if (color) root.style.setProperty(v, color);
   }
   root.dataset.telegram = "true";
-  root.dataset.theme = wa.colorScheme ?? "light";
+  root.dataset.telegramTheme = wa.colorScheme ?? "light";
+  applyTheme(root);
 }
 
 export function applySafeAreas(wa: TgWebApp, root: HTMLElement = document.documentElement) {

@@ -102,3 +102,8 @@ const q = useSyncQueue();  // items, pending, conflicts, errors, flush, resolve(
 `features/settings/PersonalSettingsButton.tsx` usa preferencias reales `/settings`, versión y resolución de conflictos en un diálogo nativo anclado al botón (apertura de 440 ms). La página completa `/ajustes` sigue disponible, también en móvil. Los nombres de cuenta vienen de `/me`; no hay perfiles personales hardcodeados. Las opciones nuevas `home_priority`, `home_agenda` y `home_routine` son claves booleanas de `settings.modules`; ausencia = visible.
 
 `index.css` centraliza tokens Salvia y componentes comunes. Se conserva `data-theme` de Telegram, esquema de sistema como fallback, safe areas y navegación nativa. La PWA abre `/`; los enlaces del bot continúan apuntando a su destino específico. Sin nuevas dependencias ni cambios de esquema/API.
+
+### Apariencia
+`ThemeSelector` aparece en los ajustes rápidos y completos. `lib/theme.ts` persiste la elección local y resuelve su prioridad sobre el esquema de Telegram; Sistema usa Telegram dentro de la Mini App y el esquema del sistema en la web. No requiere cambios de API.
+
+El selector de apariencia también está visible directamente en la cabecera de Inicio, tanto en móvil como en escritorio.
